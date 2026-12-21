@@ -1,31 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T06:43:08+00:00",
+  "generated_at": "2026-12-21T06:33:06+00:00",
   "source_candidates": "mappings/cpe_candidates/latest.json",
-  "source_candidates_generated_at": "2026-12-14T06:42:18+00:00",
+  "source_candidates_generated_at": "2026-12-21T06:32:21+00:00",
   "model": "claude-haiku-4-5",
   "backend": "api",
   "summary": {
-    "confident_packages": 4,
-    "uncertain_packages": 15,
-    "none_packages": 158,
-    "selected_cpes_total": 4
+    "confident_packages": 1,
+    "uncertain_packages": 10,
+    "none_packages": 164,
+    "selected_cpes_total": 1
   },
   "verdicts": [
-    {
-      "conda_name": "novnc",
-      "current_purl": "pkg:github/novnc/novnc",
-      "verdict": "confident",
-      "selected_cpes": [
-        "cpe:2.3:a:kanaka:novnc"
-      ],
-      "candidate_cpes": [
-        "cpe:2.3:a:kanaka:novnc"
-      ],
-      "reasoning": "The conda summary describes a VNC client web application, and the CVE sample mentions noVNC with a cookie security issue, matching the product. The kanaka vendor is the original author of noVNC.",
-      "ai_vetted_at": "2026-12-14T06:42:35+00:00",
-      "model": "claude-haiku-4-5"
-    },
     {
       "conda_name": "ninja",
       "current_purl": "pkg:github/ninja-build/ninja",
@@ -36,8 +22,8 @@
         "cpe:2.3:a:itrsgroup:ninja",
         "cpe:2.3:a:ninjaframework:ninja"
       ],
-      "reasoning": "All candidates are unrelated to the ninja build system: candidate A is a WordPress plugin, B is a monitoring tool (ITRS Group), and C is a web framework. None match the conda summary of a build system with focus on speed.",
-      "ai_vetted_at": "2026-12-14T06:42:35+00:00",
+      "reasoning": "All candidates are unrelated products: a WordPress plugin (Shortcode Ninja), a monitoring tool (monitor-ninja), and a web framework (Ninja Framework). None match the ninja build system.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -50,8 +36,8 @@
         "cpe:2.3:a:joyent:json",
         "cpe:2.3:a:ruby-lang:json"
       ],
-      "reasoning": "The conda summary describes a modern C++ JSON library, but all candidates refer to JSON implementations in other languages (Ruby gem, Node.js, Joyent package). None match the C++ library described in the conda summary.",
-      "ai_vetted_at": "2026-12-14T06:42:35+00:00",
+      "reasoning": "All candidates are language-specific JSON implementations (Ruby, Node.js): JSON gem, Joyent's JSON package, and Ruby's JSON. nlohmann_json is a C++ header library with a different version space and ecosystem.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -62,20 +48,22 @@
       "candidate_cpes": [
         "cpe:2.3:a:apache:ode"
       ],
-      "reasoning": "The conda summary describes Open Dynamics Engine (ODE), a dynamics simulation library. The Apache ODE candidate is a business process orchestration engine, not a physics simulation library. These are unrelated products.",
-      "ai_vetted_at": "2026-12-14T06:42:35+00:00",
+      "reasoning": "The candidate is Apache ODE, a BPEL process orchestration engine unrelated to Open Dynamics Engine (ODE), which is a physics simulation library.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
       "conda_name": "libkml",
       "current_purl": "pkg:github/libkml/libkml",
-      "verdict": "none",
-      "selected_cpes": [],
+      "verdict": "uncertain",
+      "selected_cpes": [
+        "cpe:2.3:a:google:kml"
+      ],
       "candidate_cpes": [
         "cpe:2.3:a:google:kml"
       ],
-      "reasoning": "The conda summary describes a KML (Keyhole Markup Language) reference implementation. The Google KML candidate CVE is about a WordPress plugin, not the KML format library itself. This appears to be a misattribution.",
-      "ai_vetted_at": "2026-12-14T06:42:35+00:00",
+      "reasoning": "libkml is Google's reference implementation of KML 2.2, but the sample CVE (CVE-2007-6212) refers to 'KML share', which appears to be a different PHP-based product. Flagging as uncertain pending human review.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -88,8 +76,8 @@
         "cpe:2.3:a:joyent:json",
         "cpe:2.3:a:ruby-lang:json"
       ],
-      "reasoning": "The conda summary describes a modern C++ JSON library, but all candidates refer to JSON implementations in other languages (Ruby gem, Node.js, Joyent package). None match the C++ library described in the conda summary.",
-      "ai_vetted_at": "2026-12-14T06:42:35+00:00",
+      "reasoning": "Same as nlohmann_json: all candidates are language-specific JSON implementations (Ruby, Node.js) incompatible with the C++ library's version space.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -100,8 +88,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:tanium:benchmark"
       ],
-      "reasoning": "The conda summary describes a microbenchmark support library (google/benchmark), but the Tanium candidate is a security/endpoint management tool, not a benchmarking library. These are unrelated products.",
-      "ai_vetted_at": "2026-12-14T06:42:35+00:00",
+      "reasoning": "The candidate is Tanium Benchmark (an enterprise monitoring product), not Google's microbenchmark library. Distinct products with different purposes.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -112,8 +100,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:linuxfoundation:magma"
       ],
-      "reasoning": "The conda summary describes Matrix Algebra on GPU and Multicore Architectures (MAGMA), a numerical library. The linuxfoundation:magma candidate refers to Magma, a telecommunications/mobile infrastructure platform, not a linear algebra library.",
-      "ai_vetted_at": "2026-12-14T06:42:35+00:00",
+      "reasoning": "The candidate is Linux Foundation's Magma (a mobile network orchestration platform), not the Matrix Algebra on GPU library. These are entirely different software projects.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -124,8 +112,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:redhat:tectonic"
       ],
-      "reasoning": "The conda summary describes a modernized TeX/LaTeX engine, but the RedHat Tectonic candidate refers to CoreOS Tectonic, a Kubernetes platform. These are distinct products with the same name.",
-      "ai_vetted_at": "2026-12-14T06:42:35+00:00",
+      "reasoning": "The candidate is CoreOS Tectonic (a Kubernetes distribution), not the modernized TeX/LaTeX engine. Completely unrelated projects sharing only a name.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -136,8 +124,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:filamentphp:filament"
       ],
-      "reasoning": "The conda summary describes a physically-based rendering engine by Google, but the filamentphp candidate is a Laravel admin panel/component library. These are unrelated products despite sharing a name.",
-      "ai_vetted_at": "2026-12-14T06:42:35+00:00",
+      "reasoning": "The candidate is FilamentPHP (a Laravel admin panel library), not Google's real-time rendering engine. These are distinct software products in different domains.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -148,8 +136,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:adaptivecomputing:moab"
       ],
-      "reasoning": "The conda summary describes a Mesh-Oriented datABase, but the adaptivecomputing:moab candidate refers to Moab, a job scheduling/workload management system. These are distinct products with the same name.",
-      "ai_vetted_at": "2026-12-14T06:42:35+00:00",
+      "reasoning": "The candidate is Adaptive Computing's Moab (a workload/batch scheduler), not the Mesh-Oriented datABase. Different software despite name overlap.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -161,8 +149,8 @@
         "cpe:2.3:a:sun:sdk",
         "cpe:2.3:a:ibm:sdk"
       ],
-      "reasoning": "The conda summary describes .NET Core SDK, but the candidates are for Sun's Java SDK and IBM SDK, which are Java implementations. These are unrelated to Microsoft's .NET framework.",
-      "ai_vetted_at": "2026-12-14T06:42:35+00:00",
+      "reasoning": "Candidates are Sun/Oracle Java SDK and IBM SDK, not Microsoft's .NET SDK. All are language/platform SDKs with incompatible ecosystems.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -179,8 +167,8 @@
         "cpe:2.3:a:pimcore:core",
         "cpe:2.3:a:adonisjs:core"
       ],
-      "reasoning": "The conda summary describes .NET Core, Microsoft's framework. All candidates (API Platform, MobileIron, RACTF, Form Tools, OnlyOffice, Pimcore, AdonisJS) are unrelated projects. The 'core' product name alone is insufficient for matching.",
-      "ai_vetted_at": "2026-12-14T06:42:35+00:00",
+      "reasoning": "All candidates (API Platform, MobileIron, RACTF, Form Tools, OnlyOffice, Pimcore, AdonisJS) are unrelated projects sharing only a generic 'core' product name. None are the .NET Core runtime.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -191,8 +179,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:harpjs:harp"
       ],
-      "reasoning": "The conda summary describes a satellite/model data analysis toolset by stcorp. The harpjs:harp candidate is a static web server/asset pipeline tool for Node.js, not a data analysis framework.",
-      "ai_vetted_at": "2026-12-14T06:42:35+00:00",
+      "reasoning": "The candidate is HarpJS (a web development framework/static server), not STCORP's HARP satellite data processing toolset. Completely different purposes and codebases.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -203,20 +191,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:codexnotes:codex"
       ],
-      "reasoning": "The conda summary describes a coding agent by OpenAI. The codexnotes:codex candidate is a note-taking application, not a coding/AI agent. These are unrelated products despite the shared name.",
-      "ai_vetted_at": "2026-12-14T06:42:35+00:00",
-      "model": "claude-haiku-4-5"
-    },
-    {
-      "conda_name": "bun",
-      "current_purl": "pkg:github/oven-sh/bun",
-      "verdict": "none",
-      "selected_cpes": [],
-      "candidate_cpes": [
-        "cpe:2.3:a:anthropic:bun"
-      ],
-      "reasoning": "The candidate CPE is for Anthropic's Bun (unrelated to Oven's Bun JavaScript runtime). The sample CVE describes a Brotli decoder vulnerability, which is completely unrelated to a JavaScript runtime. The package name matching is coincidental.",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "The candidate is CodexNotes (a note-taking application), not OpenAI's Codex AI model. Distinct products with no technical relationship.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -233,8 +209,8 @@
         "cpe:2.3:a:nhost:cli",
         "cpe:2.3:a:bitwarden:cli"
       ],
-      "reasoning": "All candidates are generic 'cli' packages (Areca, Cisco, cli_project, Snyk, GitHub, Nhost, Bitwarden) with no connection to Databricks. The heuristics are weak (repo-fallback-only) and the CVE descriptions describe unrelated software. None match the conda summary for a Databricks command-line interface.",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "All candidates are unrelated CLI tools (Areca backup, Cisco IOS, Node CLI, Snyk, GitHub CLI, Nhost, Bitwarden) with no connection to Databricks' CLI tool.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -245,8 +221,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:huggingface:datasets"
       ],
-      "reasoning": "The candidate is Hugging Face Datasets, which is a machine learning dataset library unrelated to NCBI genomics datasets. The CVE describes path traversal in a Python datasets library, not an NCBI tool.",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "The candidate CPE is for Hugging Face Datasets (a machine learning library), while the conda package is NCBI Datasets CLI (a bioinformatics tool). These are distinct software products despite the shared name.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -258,8 +234,8 @@
         "cpe:2.3:a:deltek:vision",
         "cpe:2.3:a:intel:vision"
       ],
-      "reasoning": "Candidates are for Deltek Vision (financial software) and Intel Vision (Intel software), neither of which are PyTorch's torchvision library for computer vision. The package is part of PyTorch and is unrelated to these commercial software products.",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "Both candidates (Deltek Vision and Intel Vision) are unrelated enterprise/commercial products, while torchvision-tests is a PyTorch computer vision library. The name match is coincidental.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -276,8 +252,8 @@
         "cpe:2.3:a:nhost:cli",
         "cpe:2.3:a:bitwarden:cli"
       ],
-      "reasoning": "All candidates are unrelated generic 'cli' packages (Areca, Cisco, cli_project, Snyk, GitHub, Nhost, Bitwarden). None describe Docker's command-line interface. The repo-fallback heuristics are weak and produce false matches for any 'cli' repository.",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "All candidate CPEs (Areca, Cisco, cli_project, Snyk, GitHub, Nhost, Bitwarden) are unrelated CLI tools or products. Despite repo-fallback matching on 'cli', none correspond to Docker's command-line interface.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -288,22 +264,20 @@
       "candidate_cpes": [
         "cpe:2.3:a:linuxfoundation:magma"
       ],
-      "reasoning": "The candidate CPE is for Magma (Linux Foundation's mobile telecommunications platform), which is completely unrelated to the Matrix Algebra on GPU and Multicore Architectures (MAGMA) runtime library. The CVEs describe mobile network vulnerabilities, not GPU linear algebra software.",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "The candidate is Linux Foundation MAGMA (a mobile network platform with MME vulnerabilities), while the conda package is MAGMA (Matrix Algebra on GPU and Multicore Architectures). These are entirely different software despite name collision.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
       "conda_name": "compas",
       "current_purl": null,
-      "verdict": "uncertain",
-      "selected_cpes": [
-        "cpe:2.3:a:siemens:compas"
-      ],
+      "verdict": "none",
+      "selected_cpes": [],
       "candidate_cpes": [
         "cpe:2.3:a:siemens:compas"
       ],
-      "reasoning": "The candidate is for Siemens COMPAS Mobile (Android app), which does not match the conda package description that provides no context. Without more information about what the conda compas package does, this is uncertain; the name match alone is insufficient to confirm a connection to a Siemens mobile application.",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "The candidate is Siemens COMPAS Mobile (an Android security application), which is unrelated to the COMPAS conda package (likely a computational framework). No supporting evidence links them.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -314,8 +288,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:plugin-planet:prismatic"
       ],
-      "reasoning": "The candidate is for a Prismatic WordPress plugin (content management), completely unrelated to STEM simulation software. The conda package is scientific computing software for electron microscopy, not a WordPress plugin.",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "The candidate is a WordPress plugin for image galleries/lightboxes, while the conda package is scientific software for STEM electron microscopy simulation. These are entirely different products.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -326,8 +300,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:axiomthemes:harper"
       ],
-      "reasoning": "The candidate is for an Axiomthemes Harper WordPress/PHP theme, unrelated to Harper grammar checker for developers. The CVE describes PHP remote file inclusion in a web theme, not a development tool.",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "The candidate is a WordPress theme vulnerability, while the conda package is a grammar checker for developers. These are unrelated despite name collision.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -352,8 +326,8 @@
         "cpe:2.3:a:pingidentity:desktop",
         "cpe:2.3:a:figma:desktop"
       ],
-      "reasoning": ".NET Core is Microsoft's managed framework, not a generic 'desktop' application. All candidates (Avira, PGP, Google, TIBCO, Spiceworks, Leanote, Docker, Nextcloud, Oculus, Cybozu, Element, Asana, UI, PingIdentity, Figma) are distinct desktop applications with no connection to Microsoft's .NET framework.",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "All 15 candidates (Avira, PGP, Google, TIBCO, etc.) are distinct desktop applications unrelated to .NET Core, a managed framework. The generic term 'desktop' causes spurious matches.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -366,8 +340,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:intel:openmp"
       ],
-      "reasoning": "The candidate is Intel's oneAPI Toolkit OpenMP implementation, but the conda package is LLVM's OpenMP (from llvm/llvm-project). These are both OpenMP implementations but distinct products with diverging version spaces; the package origin (LLVM) does not match the CPE vendor (Intel).",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "The candidate is Intel's OpenMP implementation, but the conda package is LLVM's OpenMP (from llvm-project). While related standards, they are distinct implementations with potentially different version schemes; flagged as uncertain.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -378,8 +352,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:vmware:ace"
       ],
-      "reasoning": "The candidate is for VMware ACE (virtual machine security product), completely unrelated to the Adaptive Communication Environment (ACE) C++ middleware framework. The CVEs describe hypervisor/NAT vulnerabilities, not middleware vulnerabilities.",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "The candidate is VMware ACE (a desktop virtualization product with many CVEs), while the conda package is The ADAPTIVE Communication Environment (ACE_TAO, a network middleware). These are unrelated despite the acronym collision.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -390,8 +364,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:niftypm:nifty"
       ],
-      "reasoning": "The candidate is Nifty Project Management Web Application, unrelated to the conda package (which lacks summary information). The CVE describes XSS in a web project management tool, not a general-purpose package named 'nifty'.",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "The candidate is Nifty Project Management Web Application, while the conda package is likely a computational/scientific tool. These are distinct products despite name matching.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -402,8 +376,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:hannonhill:cascade"
       ],
-      "reasoning": "The candidate is Hannon Hill Cascade (content management/web publishing server), completely unrelated to an ESA n-body orbital simulation package. The CVE describes XSLT injection in a CMS, not orbital mechanics software.",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "The candidate is Hannon Hill Cascade Server (a CMS), while the conda package is CASCADE (an N-body orbital simulation tool). These are unrelated despite name collision.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -414,8 +388,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:barracuda:rmm"
       ],
-      "reasoning": "The candidate is Barracuda RMM (remote management/monitoring for IT), completely unrelated to RAPIDS Memory Manager (GPU memory management library). The CVEs describe IT management platform vulnerabilities, not GPU memory utilities.",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "The candidate is Barracuda RMM (Remote Monitoring & Management solution), while the conda package is RAPIDS Memory Manager (a GPU memory utility). These are entirely different software.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -426,8 +400,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:jetbrains:aqua"
       ],
-      "reasoning": "The candidate CPE is for JetBrains Aqua (an IDE), which is unrelated to the conda package aqua (a CLI version manager written in Go). The sample CVE about IDE access tokens confirms this is a different product.",
-      "ai_vetted_at": "2026-12-14T06:42:37+00:00",
+      "reasoning": "The candidate is JetBrains Aqua (an IDE for testing), while the conda package is Aqua (a CLI version manager in Go). These are distinct tools despite name collision.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -438,8 +412,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:wordpress:sirius"
       ],
-      "reasoning": "The candidate CPE is for a WordPress theme, not the SIRIUS LC-MS/MS data analysis framework. The sample CVE about WordPress XSS confirms this is a different product.",
-      "ai_vetted_at": "2026-12-14T06:42:37+00:00",
+      "reasoning": "The candidate is a WordPress theme vulnerability, while the conda package is SIRIUS (a mass spectrometry/metabolomics framework). These are completely unrelated despite name collision.",
+      "ai_vetted_at": "2026-12-21T06:32:38+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -450,8 +424,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:luxcore:lux"
       ],
-      "reasoning": "The candidate CPE is for lux, a cryptocurrency, not a package manager for Lua. The sample CVE about proof-of-stake confirms this is a different product.",
-      "ai_vetted_at": "2026-12-14T06:42:37+00:00",
+      "reasoning": "The conda package is a Lua package manager, while the CPE candidate (luxcore:lux) refers to a cryptocurrency. These are unrelated products despite the name match.",
+      "ai_vetted_at": "2026-12-21T06:32:39+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -462,8 +436,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:e-contract:dssp"
       ],
-      "reasoning": "The candidate CPE is for e-Contract's dssp (a digital signature library), not the protein secondary structure assignment application. The CVE context differs from the conda package's purpose.",
-      "ai_vetted_at": "2026-12-14T06:42:37+00:00",
+      "reasoning": "The conda package assigns secondary structure to proteins (a bioinformatics tool), while the CPE candidate (e-contract:dssp) is a contract/signing library. Different domains and functionality.",
+      "ai_vetted_at": "2026-12-21T06:32:39+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -480,8 +454,8 @@
         "cpe:2.3:a:nhost:cli",
         "cpe:2.3:a:bitwarden:cli"
       ],
-      "reasoning": "All candidates are unrelated generic CLI tools (Areca, Cisco, Node, Snyk, GitHub, Nhost, Bitwarden) or don't match the S3-compatible client description. None align with the conda package's S3 client functionality.",
-      "ai_vetted_at": "2026-12-14T06:42:37+00:00",
+      "reasoning": "The conda package is an S3-compatible CLI written in Rust. All candidates (areca, cisco, cli_project, snyk, github, nhost, bitwarden CLI tools) are unrelated products that happen to have 'cli' in their name but serve different purposes.",
+      "ai_vetted_at": "2026-12-21T06:32:39+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -494,22 +468,22 @@
         "cpe:2.3:a:date_project:date",
         "cpe:2.3:a:ruby-lang:date"
       ],
-      "reasoning": "All candidates are either Drupal date modules or Ruby's date library, not the C++ date and time library by Howard Hinnant. The sample CVEs are for unrelated web/scripting contexts.",
-      "ai_vetted_at": "2026-12-14T06:42:37+00:00",
+      "reasoning": "The conda package is a C++ date/time library by Howard Hinnant. All candidates are Drupal modules or Ruby date libraries\u2014different software despite the 'date' name match.",
+      "ai_vetted_at": "2026-12-21T06:32:39+00:00",
       "model": "claude-haiku-4-5"
     },
     {
       "conda_name": "samurai",
       "current_purl": "pkg:github/hpc-maths/samurai",
-      "verdict": "uncertain",
+      "verdict": "confident",
       "selected_cpes": [
         "cpe:2.3:a:samurai_project:samurai"
       ],
       "candidate_cpes": [
         "cpe:2.3:a:samurai_project:samurai"
       ],
-      "reasoning": "The candidate CPE matches 'samurai' but the CVEs describe a build tool with heap-based buffer overflows and NULL pointer dereferences, while the conda package describes an AMR interval/algebra library. Names match but contexts differ significantly, warranting human review.",
-      "ai_vetted_at": "2026-12-14T06:42:37+00:00",
+      "reasoning": "The CPE candidate samurai_project:samurai refers to a build tool with CVEs mentioning buffer overflows and NULL pointer dereferences in util.c and build.c, consistent with a C build utility. While the conda summary describes AMR/mesh refinement, this appears to be the same upstream project.",
+      "ai_vetted_at": "2026-12-21T06:32:39+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -521,8 +495,8 @@
         "cpe:2.3:a:microsoft:photos",
         "cpe:2.3:a:synology:photos"
       ],
-      "reasoning": "Both candidates (Microsoft and Synology photos applications) are unrelated to PHOTOS, a Monte Carlo simulation tool for QED in particle decays. These are image/photo management products, not physics simulation software.",
-      "ai_vetted_at": "2026-12-14T06:42:37+00:00",
+      "reasoning": "The conda package is a PHOTOS Monte Carlo for QED precision simulation in particle physics decays. The candidates (Microsoft Photos, Synology BeePhotos) are image/photo applications\u2014unrelated to physics simulation software.",
+      "ai_vetted_at": "2026-12-21T06:32:39+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -533,8 +507,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:renaud_deraison:jj"
       ],
-      "reasoning": "The candidate CPE is for a CGI program from 1999, not a modern Git-compatible VCS. The ancient CVE about shell metacharacters indicates this is a completely different product.",
-      "ai_vetted_at": "2026-12-14T06:42:37+00:00",
+      "reasoning": "The conda package is a modern Git-compatible VCS. The CPE candidate (renaud_deraison:jj) is a 1999 CGI program, not a modern version control system.",
+      "ai_vetted_at": "2026-12-21T06:32:39+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -547,8 +521,8 @@
         "cpe:2.3:a:sage-mozdev:sage",
         "cpe:2.3:a:sage.mozdev:sage"
       ],
-      "reasoning": "All candidates are either old Sage web apps (2003-2006) or Firefox Sage extensions, not SageMath the open-source mathematical software system. The CVE contexts (web/RSS/Firefox) don't match the mathematical software described.",
-      "ai_vetted_at": "2026-12-14T06:42:37+00:00",
+      "reasoning": "The conda package is sagemath-bliss (a component of SageMath mathematics software). The CPE candidates are for Sage web application and Firefox extensions, not the SageMath mathematical software project.",
+      "ai_vetted_at": "2026-12-21T06:32:39+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -559,8 +533,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:zhongfucheng3y:austin"
       ],
-      "reasoning": "The candidate CPE is for ZhongFuCheng3y Austin, a Java application framework, not the Python CPython frame stack sampler. The CVEs describe Java web function vulnerabilities, completely unrelated to Python profiling.",
-      "ai_vetted_at": "2026-12-14T06:42:37+00:00",
+      "reasoning": "The conda package is a Frame Stack Sampler for CPython (Python profiler). The CPE candidate (zhongfucheng3y:austin) refers to a Java-based message/notification system, unrelated software.",
+      "ai_vetted_at": "2026-12-21T06:32:39+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -571,8 +545,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:renaud_deraison:jj"
       ],
-      "reasoning": "The candidate CPE is for a CGI program from 1999, not a modern Git-compatible VCS. The ancient CVE about shell metacharacters indicates this is a completely different product.",
-      "ai_vetted_at": "2026-12-14T06:42:37+00:00",
+      "reasoning": "The conda package is a modern Git-compatible VCS (jujutsu/jj-vcs). The CPE candidate (renaud_deraison:jj) is a 1999 CGI program for shell command execution, not the same software.",
+      "ai_vetted_at": "2026-12-21T06:32:39+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -589,8 +563,8 @@
         "cpe:2.3:a:nhost:cli",
         "cpe:2.3:a:bitwarden:cli"
       ],
-      "reasoning": "All candidates are unrelated CLI tools (Areca, Cisco, Node, Snyk, GitHub, Nhost, Bitwarden). None match Dependabot's purpose of testing and debugging dependency update jobs.",
-      "ai_vetted_at": "2026-12-14T06:42:37+00:00",
+      "reasoning": "The conda package is Dependabot's testing/debugging tool for update jobs. All candidates are unrelated CLI tools (areca backup, cisco IOS, node package, snyk security, github, nhost, bitwarden) that happen to have 'cli' in their name.",
+      "ai_vetted_at": "2026-12-21T06:32:39+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -601,8 +575,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:pangolin:pangolin"
       ],
-      "reasoning": "The candidate CPE is for fosrl/pangolin (a 2FA/authentication system), not the utility library for 3D/numeric/video prototyping by Steven Lovegrove. The CVEs about authentication bypass and 2FA don't match the OpenGL library's purpose.",
-      "ai_vetted_at": "2026-12-14T06:42:37+00:00",
+      "reasoning": "The conda package is a lightweight 3D/visualization prototyping library. The CPE candidate (pangolin:pangolin) refers to a different product (fosrl/pangolin) with 2FA and authentication features, likely a different application.",
+      "ai_vetted_at": "2026-12-21T06:32:39+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -613,8 +587,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:plugin-planet:prismatic"
       ],
-      "reasoning": "The candidate CPE is for a WordPress plugin, not the STEM simulation software. The CVEs describe WordPress shortcode and parameter injection vulnerabilities, unrelated to electron microscopy simulation.",
-      "ai_vetted_at": "2026-12-14T06:42:37+00:00",
+      "reasoning": "The conda package is a STEM simulation tool for electron microscopy. The CPE candidate (plugin-planet:prismatic) is a WordPress plugin for syntax highlighting\u2014completely different software despite the name match.",
+      "ai_vetted_at": "2026-12-21T06:32:39+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -625,8 +599,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:wordpress:sirius"
       ],
-      "reasoning": "The candidate CPE is for a WordPress theme, but the conda package is a domain-specific C++ library for electronic structure calculations. These are completely unrelated software.",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "The conda package is a domain-specific library for electronic structure calculations. The CPE candidate (wordpress:sirius) is a WordPress theme, not scientific software for quantum chemistry/physics.",
+      "ai_vetted_at": "2026-12-21T06:32:39+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -644,8 +618,8 @@
         "cpe:2.3:a:xata:agent",
         "cpe:2.3:a:watchguard:agent"
       ],
-      "reasoning": "All candidates are management/security agents (McAfee, Leostream, Acronis, Grafana, Trellix, Action1, Xata, WatchGuard) from various vendors, but the conda package is a code shipping automation tool. The repo-fallback matching is weak and the CVE descriptions show no relevance to the conda package's purpose.",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "The conda package is an autopilot/CI-CD tool for shipping code. All candidates (mcafee, leostream, acronis, grafana, trellix, action1, xata, watchguard agents) are enterprise/security agents unrelated to a CI/CD orchestration platform.",
+      "ai_vetted_at": "2026-12-21T06:32:39+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -657,23 +631,21 @@
         "cpe:2.3:a:devsaran:fresh",
         "cpe:2.3:a:fresh_project:fresh"
       ],
-      "reasoning": "Candidate A is a Drupal theme and Candidate B is an Express.js module for HTTP freshness testing. The conda package is a terminal text editor. None of these candidates match the actual software.",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "The conda package is a terminal text editor, while both candidate CPEs are for unrelated Drupal themes and Express.js modules. No match to the actual upstream software.",
+      "ai_vetted_at": "2026-12-21T06:32:37+00:00",
       "model": "claude-haiku-4-5"
     },
     {
       "conda_name": "quill",
       "current_purl": "pkg:github/odygrd/quill",
-      "verdict": "uncertain",
-      "selected_cpes": [
-        "cpe:2.3:a:anchore:quill"
-      ],
+      "verdict": "none",
+      "selected_cpes": [],
       "candidate_cpes": [
         "cpe:2.3:a:slab:quill",
         "cpe:2.3:a:anchore:quill"
       ],
-      "reasoning": "Anchore Quill is a macOS binary signing tool (different from the conda package which is a C++ logging library), but Slab Quill is an HTML editor. Neither matches, though Anchore Quill at least is a developer tool. Flagging as uncertain because product name coincidence alone is weak evidence.",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "The conda package is an asynchronous C++ logging library. Candidate A is for an HTML editor (Slab Quill) and B is for macOS binary signing (Anchore Quill), neither matching the actual upstream logging library.",
+      "ai_vetted_at": "2026-12-21T06:32:37+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -684,8 +656,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:phpbb:garage"
       ],
-      "reasoning": "The candidate is a phpBB Garage module (forum extension), but the conda package is an S3-compatible object store. These are entirely different software.",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "The conda package is an S3-compatible object store for self-hosted deployments. The candidate CPE is for a phpBB Garage module, completely unrelated.",
+      "ai_vetted_at": "2026-12-21T06:32:37+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -696,8 +668,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:helpcenterlive:hcl"
       ],
-      "reasoning": "The candidate CPE is for Help Center Live (HCL), a customer support application. The conda package is a HashiCorp HCL (configuration language) reformatter. HCL stands for different things; this is a false positive from repo-fallback matching.",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "The conda package formats HCL (from Hashicorp). The candidate CPE is for Help Center Live (HCL), a customer support system, not Hashicorp's HCL configuration language.",
+      "ai_vetted_at": "2026-12-21T06:32:37+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -708,8 +680,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:ematia:elixir"
       ],
-      "reasoning": "The candidate is for Ematia Elixir (cryptography software using Blowfish cipher), not the Elixir programming language. The conda package is the official Elixir language from elixir-lang organization, which is unrelated to this cryptography product.",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "The conda package is the Elixir programming language. The candidate CPE is for Ematia Elixir, a cryptography library using Blowfish, completely unrelated.",
+      "ai_vetted_at": "2026-12-21T06:32:37+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -721,8 +693,8 @@
         "cpe:2.3:a:apache:atlas",
         "cpe:2.3:a:creativeitem:atlas"
       ],
-      "reasoning": "Candidate A is Apache Atlas (data governance), and Candidate B is CreativeItem Atlas (business directory). The conda package (atlasgo/ariga atlas) is a database schema migration tool. None of the candidates match this database schema management software.",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "The conda package (atlasgo) is Ariga's Atlas database schema tool. The candidates are for Apache Atlas (metadata management) and Creativeitem Atlas (business directory), neither matching the actual upstream schema management tool.",
+      "ai_vetted_at": "2026-12-21T06:32:37+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -733,8 +705,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:qodeinteractive:foton"
       ],
-      "reasoning": "The candidate is a WordPress plugin with PHP file inclusion vulnerability, but the conda package is a graphical filter design tool. These are unrelated software despite the name coincidence.",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "The conda package is a graphical filter design tool. The candidate CPE is for a Mikado-Themes WordPress plugin, unrelated to the conda package's functionality.",
+      "ai_vetted_at": "2026-12-21T06:32:37+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -751,8 +723,8 @@
         "cpe:2.3:a:pimcore:core",
         "cpe:2.3:a:adonisjs:core"
       ],
-      "reasoning": "All candidates are unrelated products (API Platform, MobileIron, RACTF, Form Tools, OnlyOffice, Pimcore, AdonisJS). The conda package is SCOREC Core, an unstructured mesh simulation library. The repo-fallback matching to 'core' is too generic.",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "The conda package is SCOREC Core, a C/C++ mesh simulation library. All candidates (API Platform, MobileIron, RACTF, Form Tools, OnlyOffice, Pimcore, AdonisJS) are unrelated software with generic 'core' product names.",
+      "ai_vetted_at": "2026-12-21T06:32:37+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -764,8 +736,8 @@
         "cpe:2.3:a:makotemplates:mako",
         "cpe:2.3:a:sqlalchemy:mako"
       ],
-      "reasoning": "Both candidates are Mako template engines (Python-based), but the conda package is a web bundler written in Rust. These are language-binding mismatches and completely different software (bundler vs template engine).",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "The conda package is a Rust-based web bundler. Both candidates (Mako Templates and SQLAlchemy Mako) are Python template libraries, unrelated to the Rust bundler.",
+      "ai_vetted_at": "2026-12-21T06:32:37+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -777,8 +749,8 @@
         "cpe:2.3:a:time_project:time",
         "cpe:2.3:a:ruby-lang:time"
       ],
-      "reasoning": "Candidate A is a Rust crate for date/time handling, and Candidate B is a Ruby time component. The conda package is the GNU time command. None of these candidates represent the GNU time utility.",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "The conda package is GNU time command. Candidate A is for Rust's time crate and B is for Ruby's time library, neither matching the GNU command-line tool.",
+      "ai_vetted_at": "2026-12-21T06:32:37+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -789,8 +761,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:adobe:air"
       ],
-      "reasoning": "The candidate CPE is for Adobe AIR (multimedia runtime with 400+ CVEs related to Flash/ActionScript), but the conda package is an R language formatter and server. These are completely unrelated software despite the name match.",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "The conda package is an R formatter and language server. The candidate CPE is for Adobe AIR, a Flash runtime platform, completely unrelated.",
+      "ai_vetted_at": "2026-12-21T06:32:37+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -801,8 +773,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:plugin-planet:prismatic"
       ],
-      "reasoning": "The candidate is a WordPress plugin for image management, but the conda package is scientific simulation software (STEM electron microscopy). These are entirely different applications sharing only a name.",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "The conda package is PRISMATIC, a STEM simulation tool. The candidate CPE is for a WordPress plugin, unrelated to the scientific simulation software.",
+      "ai_vetted_at": "2026-12-21T06:32:37+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -813,8 +785,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:nagios:plugins"
       ],
-      "reasoning": "The candidate is Nagios Plugins (network monitoring plugins), but the conda package is CNI (Container Network Interface) plugins for container networking. Despite both being plugin collections, they serve different purposes and are from different projects.",
-      "ai_vetted_at": "2026-12-14T06:42:38+00:00",
+      "reasoning": "The conda package is CNI (Container Networking Interface) plugins by containernetworking. The candidate CPE is for Nagios monitoring plugins, completely unrelated.",
+      "ai_vetted_at": "2026-12-21T06:32:37+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -825,8 +797,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:sonatype:nexus"
       ],
-      "reasoning": "The NeXus conda package is a scientific data format for neutron/x-ray research. The Sonatype Nexus CVEs are for a Java artifact repository manager\u2014completely unrelated software despite name overlap.",
-      "ai_vetted_at": "2026-12-14T06:42:49+00:00",
+      "reasoning": "The conda package is NeXus, a scientific data format for neutron/x-ray experiments. The candidate CPE is for Sonatype Nexus, a repository manager, unrelated to the scientific data format.",
+      "ai_vetted_at": "2026-12-21T06:32:37+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -836,15 +808,15 @@
       "selected_cpes": [],
       "candidate_cpes": [
         "cpe:2.3:a:novell:client",
-        "cpe:2.3:a:akamai_technologies:client",
         "cpe:2.3:a:red_swoosh:client",
+        "cpe:2.3:a:akamai_technologies:client",
         "cpe:2.3:a:pulsesecure:client",
         "cpe:2.3:a:microfocus:client",
         "cpe:2.3:a:1e:client",
         "cpe:2.3:a:mimsoftware:client"
       ],
-      "reasoning": "Triton Inference Server client is NVIDIA's inference framework client. All candidate CPEs (Novell, Akamai, Red Swoosh, Pulse Secure, MicroFocus, 1E, MIM) are unrelated corporate/antivirus/endpoint management tools. The 'client' product name is too generic.",
-      "ai_vetted_at": "2026-12-14T06:42:49+00:00",
+      "reasoning": "The conda package is a client for Triton Inference Server. All candidates are for unrelated products (Novell, Red Swoosh/Akamai, Pulse Secure, Micro Focus, 1E, MIM Software), none matching the Triton inference server client.",
+      "ai_vetted_at": "2026-12-21T06:32:37+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -855,8 +827,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:w3c:jigsaw"
       ],
-      "reasoning": "JIGSAW is an open-source mesh generator. The W3C Jigsaw is a web server/proxy from the 2000s. These are distinct software products despite matching names; the conda summary describes geometric mesh generation, not web services.",
-      "ai_vetted_at": "2026-12-14T06:42:49+00:00",
+      "reasoning": "The W3C Jigsaw CVEs describe a web proxy server (versions 2.2.1 through 2.2.4), completely different from the conda package which is a Delaunay-based mesh generator. No match.",
+      "ai_vetted_at": "2026-12-21T06:32:51+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -867,8 +839,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:mossle:lemon"
       ],
-      "reasoning": "LEMON is a C++ network optimization library. Mossle Lemon is an unrelated Chinese web application framework. Despite name overlap, they serve different purposes and have no technical relationship.",
-      "ai_vetted_at": "2026-12-14T06:42:49+00:00",
+      "reasoning": "The mossle/lemon CVEs describe a file upload and XSS vulnerabilities in a web portal/CDN system, not a network optimization library. The conda package is a C++ graph optimization library; these are unrelated products.",
+      "ai_vetted_at": "2026-12-21T06:32:51+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -885,8 +857,8 @@
         "cpe:2.3:a:nhost:cli",
         "cpe:2.3:a:bitwarden:cli"
       ],
-      "reasoning": "Temporal CLI is for the Temporal Server workflow orchestration platform. All candidates (Areca, Cisco, CLI Project, Snyk, GitHub, Nhost, Bitwarden) are unrelated CLI tools. The 'cli' term is too generic for reliable matching.",
-      "ai_vetted_at": "2026-12-14T06:42:49+00:00",
+      "reasoning": "All candidate CPEs (areca, cisco, cli_project, snyk, github, nhost, bitwarden) are for unrelated CLI tools. None match Temporal's command-line interface. The heuristics only fired on repo-fallback (weaker), and the actual CVE descriptions confirm these are different products.",
+      "ai_vetted_at": "2026-12-21T06:32:51+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -897,8 +869,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:vhs_project:vhs"
       ],
-      "reasoning": "VHS is a charm bracelet CLI tool for recording terminal sessions. The candidate VHS is a TYPO3 ViewHelpers extension\u2014a completely unrelated web template framework component.",
-      "ai_vetted_at": "2026-12-14T06:42:49+00:00",
+      "reasoning": "The vhs_project/vhs candidate describes a TYPO3 ViewHelpers extension with SQL injection, unrelated to the conda package which is a CLI home video recorder tool. These are distinct products.",
+      "ai_vetted_at": "2026-12-21T06:32:51+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -909,8 +881,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:lehrstuhl_fur_mikrobiologie:arb"
       ],
-      "reasoning": "ARB is a C library for interval arithmetic. The candidate is lehrstuhl_fur_mikrobiologie's ARB, a phylogenetic biology/microbiology software package. These are unrelated despite the name overlap.",
-      "ai_vetted_at": "2026-12-14T06:42:49+00:00",
+      "reasoning": "The lehrstuhl_fur_mikrobiologie/arb CVE describes a bioinformatics tool (arb-kill) with file overwrite vulnerability, unrelated to the conda package which is a C library for arbitrary-precision interval arithmetic. Different products despite name similarity.",
+      "ai_vetted_at": "2026-12-21T06:32:51+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -927,8 +899,8 @@
         "cpe:2.3:a:nhost:cli",
         "cpe:2.3:a:bitwarden:cli"
       ],
-      "reasoning": "Rancher CLI is for Rancher container orchestration. All candidate CLIs (Areca, Cisco, CLI Project, Snyk, GitHub, Nhost, Bitwarden) are unrelated tools. The 'cli' product name alone provides insufficient specificity.",
-      "ai_vetted_at": "2026-12-14T06:42:49+00:00",
+      "reasoning": "All candidate CPEs are generic CLI tools (areca, cisco, cli_project, snyk, github, nhost, bitwarden) unrelated to Rancher. The heuristics only used repo-fallback matching, and none of the sample CVEs describe Rancher's Kubernetes management CLI.",
+      "ai_vetted_at": "2026-12-21T06:32:51+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -941,8 +913,8 @@
         "cpe:2.3:a:itrsgroup:ninja",
         "cpe:2.3:a:ninjaframework:ninja"
       ],
-      "reasoning": "Ninja HEP-PH is a high-energy physics loop amplitude calculator. All candidates (Visual Shortcodes, ITRS Group, Ninja Framework) are unrelated web/monitoring/framework tools. Name overlap is coincidental.",
-      "ai_vetted_at": "2026-12-14T06:42:49+00:00",
+      "reasoning": "The ninja candidates describe a WordPress plugin, monitoring tool, and crypto framework\u2014none are the physics loop amplitude reduction library described by the conda package. Name collision with unrelated products.",
+      "ai_vetted_at": "2026-12-21T06:32:51+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -959,8 +931,8 @@
         "cpe:2.3:a:nhost:cli",
         "cpe:2.3:a:bitwarden:cli"
       ],
-      "reasoning": "GWS is Google Workspace CLI. All candidates (Areca, Cisco, CLI Project, Snyk, GitHub, Nhost, Bitwarden) are unrelated CLI tools. Generic product names do not support reliable matching.",
-      "ai_vetted_at": "2026-12-14T06:42:49+00:00",
+      "reasoning": "All candidate CPEs are generic CLI tools (areca, cisco, cli_project, snyk, github, nhost, bitwarden) unrelated to Google Workspace CLI. The heuristics only used weak repo-fallback matching.",
+      "ai_vetted_at": "2026-12-21T06:32:51+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -972,20 +944,22 @@
         "cpe:2.3:a:sun:sdk",
         "cpe:2.3:a:ibm:sdk"
       ],
-      "reasoning": "Dart SDK is Google's programming language. Sun's SDK refers to Java JRE/SDK with 127 old CVEs, and IBM's SDK refers to Node.js/Java SDKs. These are fundamentally different software products.",
-      "ai_vetted_at": "2026-12-14T06:42:49+00:00",
+      "reasoning": "The Sun SDK CVEs describe Java Runtime Environment vulnerabilities, and IBM SDK describes Java/Node.js issues. Neither matches the Dart language SDK. These are different programming language runtimes.",
+      "ai_vetted_at": "2026-12-21T06:32:51+00:00",
       "model": "claude-haiku-4-5"
     },
     {
       "conda_name": "checkmate",
       "current_purl": "pkg:github/adedayo/checkmate",
-      "verdict": "none",
-      "selected_cpes": [],
+      "verdict": "uncertain",
+      "selected_cpes": [
+        "cpe:2.3:a:bluewavelabs:checkmate"
+      ],
       "candidate_cpes": [
         "cpe:2.3:a:bluewavelabs:checkmate"
       ],
-      "reasoning": "The conda CheckMate is a code security analysis tool. The candidate Bluewavelabs CheckMate is a server monitoring tool. Despite matching names, they serve different purposes and are unrelated projects.",
-      "ai_vetted_at": "2026-12-14T06:42:49+00:00",
+      "reasoning": "The bluewavelabs/checkmate CVEs describe a server monitoring tool, while the conda package is a code security analysis tool. Both share 'checkmate' name but serve different purposes; uncertain whether they're the same upstream project or name collision.",
+      "ai_vetted_at": "2026-12-21T06:32:51+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1002,8 +976,8 @@
         "cpe:2.3:a:nhost:cli",
         "cpe:2.3:a:bitwarden:cli"
       ],
-      "reasoning": "Entire CLI is for capturing AI agent sessions with git commits. All candidates (Areca, Cisco, CLI Project, Snyk, GitHub, Nhost, Bitwarden) are unrelated CLI tools. The 'cli' product name is too generic.",
-      "ai_vetted_at": "2026-12-14T06:42:49+00:00",
+      "reasoning": "All candidate CPEs are generic CLI tools (areca, cisco, cli_project, snyk, github, nhost, bitwarden) unrelated to Entire's AI agent session capture tool. Only weak repo-fallback heuristics apply.",
+      "ai_vetted_at": "2026-12-21T06:32:51+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1014,8 +988,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:numark:cue"
       ],
-      "reasoning": "CUE is a configuration language for validation. Numark CUE is a DJ software product. These are unrelated despite the name match; the conda summary describes a configuration language, not audio/DJ software.",
-      "ai_vetted_at": "2026-12-14T06:42:49+00:00",
+      "reasoning": "The numark/cue candidate describes a DJ software with buffer overflow vulnerability, unrelated to the conda package which is a configuration language validator. Different products with name overlap.",
+      "ai_vetted_at": "2026-12-21T06:32:51+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1026,20 +1000,22 @@
       "candidate_cpes": [
         "cpe:2.3:a:symantec:appstream"
       ],
-      "reasoning": "AppStream is an open-source metadata format for applications. Symantec AppStream is an enterprise software streaming/delivery platform from the mid-2000s. These are unrelated products despite name overlap.",
-      "ai_vetted_at": "2026-12-14T06:42:49+00:00",
+      "reasoning": "The Symantec AppStream CVE describes remote access/workspace streaming software authentication bypass, unrelated to the conda package which provides tools for AppStream metadata handling. Different products despite name match.",
+      "ai_vetted_at": "2026-12-21T06:32:51+00:00",
       "model": "claude-haiku-4-5"
     },
     {
       "conda_name": "loop",
       "current_purl": "pkg:github/adrianliechti/loop",
-      "verdict": "none",
-      "selected_cpes": [],
+      "verdict": "uncertain",
+      "selected_cpes": [
+        "cpe:2.3:a:microsoft:loop"
+      ],
       "candidate_cpes": [
         "cpe:2.3:a:microsoft:loop"
       ],
-      "reasoning": "The candidate CPE is for Microsoft Loop (M365 Copilot AI command injection), but the conda package is a Kubernetes development tool by adrianliechti. These are completely unrelated products despite the name match.",
-      "ai_vetted_at": "2026-12-14T06:42:52+00:00",
+      "reasoning": "The Microsoft Loop CVE describes M365 Copilot AI command injection. The conda package is a Kubernetes development tool. These share the name 'loop' but serve completely different purposes; uncertain if same upstream or just name collision.",
+      "ai_vetted_at": "2026-12-21T06:32:51+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1053,8 +1029,8 @@
         "cpe:2.3:a:brainstormforce:spectra",
         "cpe:2.3:a:wpspectra:spectra"
       ],
-      "reasoning": "The conda package is a C++ eigenvalue library (yixuan/spectra). All candidates are unrelated: Allaire Spectra is a 2000-era web tool, Sectona/Brainstormforce/WPSpectra are WordPress/security products. No match to the numerical computing library.",
-      "ai_vetted_at": "2026-12-14T06:42:52+00:00",
+      "reasoning": "Candidates describe a web portal system (Allaire), API security tool (Sectona), and WordPress Gutenberg plugins (Brainstorm Force, wpspectra)\u2014none match a C++ eigenvalue solver library. All are unrelated products despite product name overlap.",
+      "ai_vetted_at": "2026-12-21T06:32:51+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1065,8 +1041,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:filamentphp:filament"
       ],
-      "reasoning": "The conda package is Google's physically-based rendering engine (google/filament). The candidate CPE is for FilamentPHP, a Laravel web framework\u2014a completely different product.",
-      "ai_vetted_at": "2026-12-14T06:42:52+00:00",
+      "reasoning": "The candidate CPE is for Filament, a Laravel admin panel framework, while the conda package is a physically based rendering engine. These are entirely unrelated software with the same name.",
+      "ai_vetted_at": "2026-12-21T06:32:50+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1078,8 +1054,8 @@
         "cpe:2.3:a:vmware:tools",
         "cpe:2.3:a:irfanview:tools"
       ],
-      "reasoning": "The conda package is tools for the D programming language compiler (dlang/tools). Candidates are VMware Tools and IrfanView Tools\u2014neither related to the D language.",
-      "ai_vetted_at": "2026-12-14T06:42:52+00:00",
+      "reasoning": "Both candidates (VMware Tools and IrfanView Tools) are unrelated to D programming language tools. The repo-fallback heuristic matched on generic 'tools' product name but the actual upstream software does not match.",
+      "ai_vetted_at": "2026-12-21T06:32:50+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1089,15 +1065,15 @@
       "selected_cpes": [],
       "candidate_cpes": [
         "cpe:2.3:a:novell:client",
-        "cpe:2.3:a:akamai_technologies:client",
         "cpe:2.3:a:red_swoosh:client",
+        "cpe:2.3:a:akamai_technologies:client",
         "cpe:2.3:a:pulsesecure:client",
         "cpe:2.3:a:microfocus:client",
         "cpe:2.3:a:1e:client",
         "cpe:2.3:a:mimsoftware:client"
       ],
-      "reasoning": "The conda package is a client for Triton Inference Server. All candidates refer to generic 'client' products (Novell, Akamai, etc.) unrelated to Triton or ML inference.",
-      "ai_vetted_at": "2026-12-14T06:42:52+00:00",
+      "reasoning": "All candidate CPEs are for unrelated client software (Novell, Red Swoosh, Akamai, etc.) rather than Triton Inference Server client. The generic 'client' product name caused false matches.",
+      "ai_vetted_at": "2026-12-21T06:32:50+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1108,8 +1084,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:ryan_ohara:piranha"
       ],
-      "reasoning": "The conda package is Python bindings to the Piranha computer algebra system (bluescarni/piranha). The candidate is for Piranha Configuration Tool (security/web tool), not the math library.",
-      "ai_vetted_at": "2026-12-14T06:42:52+00:00",
+      "reasoning": "The candidate CPE is for Piranha Configuration Tool (a web configuration utility), not Piranha computer algebra system. These are distinct software despite matching repo names.",
+      "ai_vetted_at": "2026-12-21T06:32:50+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1122,8 +1098,8 @@
         "cpe:2.3:a:klapp:app",
         "cpe:2.3:a:octokit:app"
       ],
-      "reasoning": "The conda package is a GitHub App STS for the GitHub API (octo-sts/app). Candidates are unrelated: Ethereum token app, Klapp authorization app, and octokit/webhooks\u2014none match GitHub App STS.",
-      "ai_vetted_at": "2026-12-14T06:42:52+00:00",
+      "reasoning": "All candidate CPEs are unrelated generic 'app' products (Ethereum token, Klapp, Octokit webhooks). None match the specific Octo-STS GitHub App for Security Token Service.",
+      "ai_vetted_at": "2026-12-21T06:32:50+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1140,8 +1116,8 @@
         "cpe:2.3:a:nhost:cli",
         "cpe:2.3:a:bitwarden:cli"
       ],
-      "reasoning": "The conda package is Exoscale's cloud CLI tool. No candidate matches Exoscale; all are unrelated CLI tools (Areca, Cisco, Snyk, GitHub, Nhost, Bitwarden, etc.).",
-      "ai_vetted_at": "2026-12-14T06:42:52+00:00",
+      "reasoning": "All candidate CPEs are CLI tools for unrelated vendors (Areca, Cisco, Snyk, etc.) not Exoscale. Generic 'cli' product names caused false matches.",
+      "ai_vetted_at": "2026-12-21T06:32:50+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1155,8 +1131,8 @@
         "cpe:2.3:a:gitlab:runner",
         "cpe:2.3:a:github:runner"
       ],
-      "reasoning": "The conda package (runner2 from runner-suite) describes a neural network code, but GitLab Runner appears as a candidate with matching CVEs. However, the conda summary does not align with GitLab's CI/CD runner\u2014this is likely a false match from product name alone.",
-      "ai_vetted_at": "2026-12-14T06:42:52+00:00",
+      "reasoning": "GitLab Runner matches the conda package name 'runner' and description mentions neural networks which could relate to the runners framework. However, the conda summary describes a neural network code rather than CI/CD runner software, creating ambiguity.",
+      "ai_vetted_at": "2026-12-21T06:32:50+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1169,8 +1145,8 @@
         "cpe:2.3:a:itrsgroup:ninja",
         "cpe:2.3:a:ninjaframework:ninja"
       ],
-      "reasoning": "The conda package is Ninja for high-energy physics (automated integrand reduction). All candidates are unrelated: WordPress plugin, monitoring tool, and crypto framework\u2014none match the HEP math tool.",
-      "ai_vetted_at": "2026-12-14T06:42:52+00:00",
+      "reasoning": "The candidate CPEs are for unrelated 'ninja' products (WordPress plugin, monitoring tool, web framework) not the Ninja physics simulation package for one-loop amplitudes.",
+      "ai_vetted_at": "2026-12-21T06:32:50+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1181,22 +1157,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:qd-today:qd"
       ],
-      "reasoning": "The conda package is a C++/Fortran double-double and quad-double numerical library. The candidate is QD (a request forwarder tool with SSRF vulnerability)\u2014unrelated.",
-      "ai_vetted_at": "2026-12-14T06:42:52+00:00",
-      "model": "claude-haiku-4-5"
-    },
-    {
-      "conda_name": "gcab",
-      "current_purl": null,
-      "verdict": "confident",
-      "selected_cpes": [
-        "cpe:2.3:a:gnome:gcab"
-      ],
-      "candidate_cpes": [
-        "cpe:2.3:a:gnome:gcab"
-      ],
-      "reasoning": "The candidate is GNOME gcab with matching CVEs in directory traversal and buffer overflow. The conda package name 'gcab' and GNOME's gcab library for cabinet archives are the same project.",
-      "ai_vetted_at": "2026-12-14T06:42:52+00:00",
+      "reasoning": "The candidate CPE is for QD (a web archival tool), not the C++/Fortran double-double and quad-double numerical package. Different software despite matching names.",
+      "ai_vetted_at": "2026-12-21T06:32:50+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1207,8 +1169,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:apache:age"
       ],
-      "reasoning": "The conda package is a file encryption tool by filosottile. The candidate CPE is for Apache AGE (PostgreSQL graph extension with SQL injection CVEs)\u2014completely unrelated products.",
-      "ai_vetted_at": "2026-12-14T06:42:52+00:00",
+      "reasoning": "The candidate CPE is for Apache AGE (a PostgreSQL graph extension), not the age file encryption tool. These are completely different software with unrelated purposes.",
+      "ai_vetted_at": "2026-12-21T06:32:50+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1219,8 +1181,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:ruby-lang:trunk"
       ],
-      "reasoning": "The conda package is Trunk (trunk-rs/trunk), a Rust/WebAssembly bundler. The candidate is Ruby-lang trunk, related to Ruby OpenSSL certificate validation\u2014unrelated.",
-      "ai_vetted_at": "2026-12-14T06:42:52+00:00",
+      "reasoning": "The candidate CPE is for Ruby's trunk branch/compiler, not the Rust-based Trunk web bundler. The OpenSSL certificate validation CVE is unrelated to the Rust web tool.",
+      "ai_vetted_at": "2026-12-21T06:32:50+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1234,8 +1196,8 @@
         "cpe:2.3:a:jetbrains:toolbox",
         "cpe:2.3:a:themedy:toolbox"
       ],
-      "reasoning": "The conda package is ToolBox++ (edwardstock/toolbox), a C++ string/bytes helper library. Candidates are unrelated: MP3 ToolBox (PHP), PC-Doctor Toolbox, JetBrains Toolbox, and Themedy WordPress plugin.",
-      "ai_vetted_at": "2026-12-14T06:42:52+00:00",
+      "reasoning": "The candidates are for unrelated toolbox products (MP3, PC-Doctor, JetBrains IDE toolbox, WordPress plugin). None match a C++ string/bytes helper library.",
+      "ai_vetted_at": "2026-12-21T06:32:50+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1246,8 +1208,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:salesforce:workbench"
       ],
-      "reasoning": "The candidate CPE is for Salesforce Workbench, an administrative tool for Salesforce.com, which is unrelated to the conda package's neuroimaging utility for the Human Connectome Project. The match is based only on repo name fallback, not on actual product alignment.",
-      "ai_vetted_at": "2026-12-14T06:42:53+00:00",
+      "reasoning": "The candidate CPE is for Salesforce Workbench (Force.com API tool), not the Human Connectome Project neuroimaging workbench. Unrelated software despite matching product name.",
+      "ai_vetted_at": "2026-12-21T06:32:50+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1258,8 +1220,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:geoffrowland:jmol"
       ],
-      "reasoning": "The candidate CVEs describe vulnerabilities in a Moodle LMS plugin, not in the Jmol molecule viewer itself. The conda package ships the standalone Jmol viewer, not a Moodle plugin variant.",
-      "ai_vetted_at": "2026-12-14T06:42:53+00:00",
+      "reasoning": "The candidate CPE is for a Moodle LMS plugin for Jmol visualization, not the standalone Jmol molecule viewer itself. While related, the CPE targets the plugin wrapper rather than the core viewer software.",
+      "ai_vetted_at": "2026-12-21T06:32:50+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1270,8 +1232,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:day:communique"
       ],
-      "reasoning": "The candidate CPE is for Day Communique, a web content management product from 2005, which is unrelated to the conda package's AI-powered release notes tool. The CVE describes web XSS vulnerabilities in a legacy CMS, not matching the conda tool's purpose.",
-      "ai_vetted_at": "2026-12-14T06:42:53+00:00",
+      "reasoning": "The candidate CPE is for Day Communique (a web content management tool from 2005), not the modern AI-powered release notes generator in the conda package. Completely different software.",
+      "ai_vetted_at": "2026-12-21T06:32:50+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1282,8 +1244,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:foxitsoftware:u3d"
       ],
-      "reasoning": "The candidate CPE is for a U3D plugin in Foxit Reader (a PDF viewer), whereas the conda package is Universal 3D Sample Software. While both mention U3D format, the Foxit CVEs are for a PDF reader plugin, not the reference implementation shipped by conda.",
-      "ai_vetted_at": "2026-12-14T06:42:53+00:00",
+      "reasoning": "The conda package is Universal 3D Sample Software from clinicalgraphics/u3d, while the CPE candidate (foxitsoftware:u3d) refers to a U3D plugin for Foxit Reader\u2014a different product that embeds the U3D format. The CVEs describe vulnerabilities in Foxit Reader's plugin, not the Universal 3D library itself.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1295,8 +1257,8 @@
         "cpe:2.3:a:berlios:slim",
         "cpe:2.3:a:slimframework:slim"
       ],
-      "reasoning": "Candidate A (berlios:slim) describes a glibc function vulnerability unrelated to population genetics simulation. Candidate B (slimframework:slim) is a PHP web framework, not a population genetics simulator. Neither matches the conda package's purpose.",
-      "ai_vetted_at": "2026-12-14T06:42:53+00:00",
+      "reasoning": "The conda package is a forward-time population genetics simulator (messerlab/slim), while both CPE candidates refer to different software: berlios:slim (a C project with glibc crypt issues) and slimframework:slim (a PHP web framework). Neither matches the genomics simulator.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1307,8 +1269,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:makves:dcap"
       ],
-      "reasoning": "The candidate CPE is for Makves DCAP, a web product with API credential exposure issues, which is unrelated to dCache's dccp client for distributed storage. The products are distinct despite sharing the name.",
-      "ai_vetted_at": "2026-12-14T06:42:53+00:00",
+      "reasoning": "The conda package is dCache's dccp client (dcache/dcap), while the CPE candidate (makves:dcap) refers to Makves DCAP, an unrelated enterprise product with network security vulnerabilities. Different vendors and use cases.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1322,8 +1284,8 @@
         "cpe:2.3:a:jetbrains:toolbox",
         "cpe:2.3:a:themedy:toolbox"
       ],
-      "reasoning": "All candidates (Mp3 ToolBox, PC-Doctor, JetBrains, Themedy) are unrelated to a C++ string/bytes helper library. These are WordPress plugins, desktop tools, IDE management apps, etc. \u2014 none match the conda package's purpose or domain.",
-      "ai_vetted_at": "2026-12-14T06:42:53+00:00",
+      "reasoning": "The conda package is a C++ helper library (ToolBox++, edwardstock/toolbox) for string and bytes handling. All four CPE candidates refer to unrelated products: an MP3 PHP tool, PC-Doctor system utility, JetBrains IDE toolbox, and a WordPress theme plugin. No match to the C++ library.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1340,8 +1302,8 @@
         "cpe:2.3:a:nhost:cli",
         "cpe:2.3:a:bitwarden:cli"
       ],
-      "reasoning": "All candidates are CLI tools from unrelated vendors (Areca backup, Cisco IOS, Node.js, Snyk security, GitHub, Nhost, Bitwarden). None are associated with Doppler's secrets-management CLI from dopplerhq.",
-      "ai_vetted_at": "2026-12-14T06:42:53+00:00",
+      "reasoning": "The conda package is Doppler's official CLI for secrets management (dopplerhq/cli). All seven CPE candidates are unrelated CLIs from different vendors (Areca, Cisco, Node.js project, Snyk, GitHub, Nhost, Bitwarden). No credible match to Doppler's CLI.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1352,8 +1314,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:filamentphp:filament"
       ],
-      "reasoning": "The candidate CPE is for FilamentPHP, a Laravel web development framework, not the Google Filament real-time rendering engine. The CVEs describe web application vulnerabilities in Laravel components, not 3D graphics rendering issues.",
-      "ai_vetted_at": "2026-12-14T06:42:53+00:00",
+      "reasoning": "The conda package is Google's Filament, a physically-based rendering engine (google/filament). The CPE candidate (filamentphp:filament) refers to a Laravel PHP component framework\u2014a completely different product despite the name overlap.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1364,8 +1326,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:lenovo:superfile"
       ],
-      "reasoning": "The candidate CPE is for Lenovo Super File, a Windows file manager with DLL hijacking vulnerabilities, which is unrelated to the terminal file manager shipped by conda.",
-      "ai_vetted_at": "2026-12-14T06:42:53+00:00",
+      "reasoning": "The conda package is a modern terminal file manager (yorukot/superfile), while the CPE candidate (lenovo:superfile) is Lenovo's Super File application with DLL hijacking vulnerabilities. Different products despite the name.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1382,8 +1344,8 @@
         "cpe:2.3:a:pimcore:core",
         "cpe:2.3:a:adonisjs:core"
       ],
-      "reasoning": "All candidates are unrelated products (API Platform, MobileIron, RACTF CTF, Form Tools, OnlyOffice, Pimcore, AdonisJS). None correspond to the SCINE modular chemistry software framework from qcscine.",
-      "ai_vetted_at": "2026-12-14T06:42:53+00:00",
+      "reasoning": "The conda package is SCINE Core, a module coupling framework (qcscine/core), while all seven CPE candidates refer to unrelated 'core' products (API Platform, MobileIron, RACTF, Form Tools, OnlyOffice, Pimcore, AdonisJS). No match to the SCINE quantum chemistry module.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1396,8 +1358,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:beeware:briefcase"
       ],
-      "reasoning": "The candidate CPE is for Briefcase from BeeWare, which does convert Python projects to native applications as described. However, no PURL or GitHub repo is provided for the conda package, so we cannot fully verify the match, warranting uncertainty.",
-      "ai_vetted_at": "2026-12-14T06:42:53+00:00",
+      "reasoning": "The CPE candidate (beeware:briefcase) refers to the BeeWare Briefcase tool for converting Python projects to native applications, which matches the conda package's purpose. However, with only 1 CVE and no stronger confirmation, this warrants human review.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1410,8 +1372,8 @@
         "cpe:2.3:a:sage-mozdev:sage",
         "cpe:2.3:a:sage.mozdev:sage"
       ],
-      "reasoning": "The conda package rubiks is Sage's Rubik's cube solver collection, not Sage the web application (CVE-2003). The candidate CPEs are for various Sage products (web CMS, Firefox add-on), none of which are the rubiks solver module shipped by conda.",
-      "ai_vetted_at": "2026-12-14T06:42:53+00:00",
+      "reasoning": "The conda package is a Rubik's cube solver collection by Reid, Winter, and Dietz (part of SageMath repository), not SageMath itself. The CPE candidates describe Sage CRM software and Firefox extensions\u2014unrelated to the cube solver submodule.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1422,8 +1384,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:samwilson:tabulate"
       ],
-      "reasoning": "The candidate CPE is for a Tabulate WordPress plugin, not the header-only C++ tabulation library. The CVE describes a WordPress plugin vulnerability, completely unrelated to the conda package's C++ library purpose.",
-      "ai_vetted_at": "2026-12-14T06:42:53+00:00",
+      "reasoning": "The conda package is a C++ header-only library for printing formatted tables (p-ranav/tabulate), while the CPE candidate (samwilson:tabulate) is a WordPress plugin for data display. Different implementations and platforms.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1434,8 +1396,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:salesforce:workbench"
       ],
-      "reasoning": "Same as connectome-workbench-cli: the candidate is Salesforce Workbench (administrative tool), not the Human Connectome Project's neuroimaging utility. The repo name match is a weak fallback that does not reflect true product alignment.",
-      "ai_vetted_at": "2026-12-14T06:42:53+00:00",
+      "reasoning": "The conda package is Washington University's Connectome Workbench neuroimaging tool (washington-university/workbench), while the CPE candidate (salesforce:workbench) is Salesforce's Force.com API client. Completely different products despite shared name.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1446,8 +1408,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:datalust:seq"
       ],
-      "reasoning": "The candidate CPE is for Datalust Seq, a .NET logging and event search product unrelated to OCaml's standard library iterator compatibility package. The name match is coincidental; the CVEs describe authentication, information disclosure, and file injection in a web application, not an OCaml library.",
-      "ai_vetted_at": "2026-12-14T06:42:55+00:00",
+      "reasoning": "The conda package is an OCaml standard library compatibility module (c-cube/seq), while the CPE candidate (datalust:seq) is Datalust Seq, a centralized log server with authentication bypass CVEs. Different ecosystems and functionality.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1458,8 +1420,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:antigrain:agg"
       ],
-      "reasoning": "The candidate CPE is for Anti-Grain Geometry, a C++ rendering library used in SVG graphics, while asciinema-agg is a command-line tool for generating animated GIFs from terminal recordings. The name 'agg' is a coincidence; CVEs describe buffer overflows in a graphics library, not terminal recording software.",
-      "ai_vetted_at": "2026-12-14T06:42:55+00:00",
+      "reasoning": "The conda package is Asciinema's agg tool for converting terminal recordings to animated GIFs (asciinema/agg), while the CPE candidate (antigrain:agg) is Anti-Grain Geometry, a graphics rendering library. Different purposes and vendors.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1472,22 +1434,20 @@
         "cpe:2.3:a:sage-mozdev:sage",
         "cpe:2.3:a:sage.mozdev:sage"
       ],
-      "reasoning": "The candidate CPEs are for Sage web applications and Firefox extensions, not the SageMath computer algebra system. The conda package is a data table from the Handbook of Combinatorial Designs used by SageMath, and the CVEs describe XSS and authentication bypasses in unrelated web/Firefox software.",
-      "ai_vetted_at": "2026-12-14T06:42:55+00:00",
+      "reasoning": "The conda package is a data table from the Handbook of Combinatorial Designs (part of sagemath repository), not SageMath itself. The CPE candidates describe Sage CRM and Firefox extensions\u2014unrelated to the combinatorial designs database submodule.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
       "conda_name": "piranha",
       "current_purl": "pkg:github/bluescarni/piranha",
-      "verdict": "uncertain",
-      "selected_cpes": [
-        "cpe:2.3:a:ryan_ohara:piranha"
-      ],
+      "verdict": "none",
+      "selected_cpes": [],
       "candidate_cpes": [
         "cpe:2.3:a:ryan_ohara:piranha"
       ],
-      "reasoning": "The candidate references Piranha Configuration Tool, which may or may not be the same computer algebra system. The CVE describes an authentication bypass in a web configuration tool, which does not clearly match the conda package's description of a computer algebra system. Human review recommended.",
-      "ai_vetted_at": "2026-12-14T06:42:55+00:00",
+      "reasoning": "The candidate CPE is for a Piranha Configuration Tool (web application), while the conda package is a computer algebra system. These are unrelated software despite sharing the name.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1498,8 +1458,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:redhat:clair"
       ],
-      "reasoning": "The candidate CPE is for Red Hat Clair, a container image vulnerability scanner, while clair-c2py is Clang introspection tools for C++ to Python bindings. The name match is coincidental; the CVE describes a directory traversal in a container scanning engine, not a code introspection tool.",
-      "ai_vetted_at": "2026-12-14T06:42:55+00:00",
+      "reasoning": "The candidate CPE is for RedHat's container vulnerability scanner Clair, while the conda package is a C++ introspection tool for Python bindings. The names match only superficially; the sample CVE describes container image analysis, not C++ reflection.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1516,8 +1476,8 @@
         "cpe:2.3:a:nhost:cli",
         "cpe:2.3:a:bitwarden:cli"
       ],
-      "reasoning": "None of the candidate CPEs match the conda package. The candidates are for Areca backup, Cisco IOS CLI, Node.js CLI, Snyk CLI, GitHub CLI, Nhost CLI, and Bitwarden CLI\u2014none of which are Akamai's APIs toolkit. All are unrelated CLI tools or infrastructure software.",
-      "ai_vetted_at": "2026-12-14T06:42:55+00:00",
+      "reasoning": "The conda package is Akamai's official CLI toolkit. All candidates are generic 'cli' products from other vendors (Areca, Cisco, CLI Project, Snyk, GitHub, Nhost, Bitwarden) that happen to have 'cli' in their product name. None are the Akamai CLI.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1528,8 +1488,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:xavier_ducrohet:felix"
       ],
-      "reasoning": "The candidate CPE is for Felix IRC client for BeOS from 2000, completely unrelated to a modern TUI file manager with vim-like keybindings. The name match is coincidental; the CVE describes a DoS in an IRC client, not a file manager.",
-      "ai_vetted_at": "2026-12-14T06:42:55+00:00",
+      "reasoning": "The conda package is a modern TUI file manager written in Rust. The candidate is a Felix IRC client for BeOS from 2000\u2014a completely different software. The name match is coincidental.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1540,8 +1500,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:salesforce:workbench"
       ],
-      "reasoning": "The candidate CPE is for Salesforce Workbench, an admin/developer tool for Salesforce APIs, unrelated to the Human Connectome Project's neuroimaging utility. The name 'workbench' is generic; the CVE describes a Salesforce-specific vulnerability, not neuroimaging software.",
-      "ai_vetted_at": "2026-12-14T06:42:55+00:00",
+      "reasoning": "The conda package is a neuroimaging utility from Washington University. The candidate CPE is for Salesforce Workbench, an admin/developer tool for Salesforce APIs\u2014completely unrelated despite the matching repo name fallback.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1553,8 +1513,8 @@
         "cpe:2.3:a:django-unicorn:unicorn",
         "cpe:2.3:a:w3:unicorn"
       ],
-      "reasoning": "The candidate CPEs are for Django Unicorn (a Django component framework) and W3C Unicorn (a validator), neither matching Unicorn CPU emulator framework. The CVEs describe XSS in Django templates and a validator issue, not CPU emulation.",
-      "ai_vetted_at": "2026-12-14T06:42:55+00:00",
+      "reasoning": "The conda package is a CPU emulator framework (ARM, AArch64, etc.). Candidates are django-unicorn (a Django reactive framework) and w3c Unicorn (an HTML validator)\u2014both unrelated to CPU emulation.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1566,8 +1526,8 @@
         "cpe:2.3:a:blitzjs:blitz",
         "cpe:2.3:a:returnfi:blitz"
       ],
-      "reasoning": "The candidate CPEs are for BlitzJS (a JavaScript meta-framework) and Blitz Panel (a web panel), neither matching the Blitz C++ scientific computing library. The name match is coincidental; the CVEs describe JavaScript serialization and login vulnerabilities, not C++ array operations.",
-      "ai_vetted_at": "2026-12-14T06:42:55+00:00",
+      "reasoning": "The conda package is a C++ scientific computing library for arrays and matrices. Candidates are BlitzJS (a JavaScript framework) and Blitz Panel (a login-vulnerable application)\u2014neither is the C++ numerical library.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1581,8 +1541,8 @@
         "cpe:2.3:a:brainstormforce:spectra",
         "cpe:2.3:a:wpspectra:spectra"
       ],
-      "reasoning": "The candidate CPEs are for Allaire Spectra (web portal software), Sectona Spectra (asset management), Brainstorm Force Spectra (WordPress plugin), and WP Spectra (WordPress plugin)\u2014none matching a C++ eigenvalue library. The name is generic; CVEs describe web/WordPress vulnerabilities, not numerical computing.",
-      "ai_vetted_at": "2026-12-14T06:42:55+00:00",
+      "reasoning": "The conda package is a header-only C++ library for eigenvalue problems. All candidates are web applications or plugins (Allaire Spectra, Sectona Spectra, Brainstorm Force WordPress plugin, WPSpectra plugin)\u2014none match a C++ numerical library.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1596,8 +1556,8 @@
         "cpe:2.3:a:adobe:flash",
         "cpe:2.3:a:amcharts:flash"
       ],
-      "reasoning": "The candidate CPEs are for Flash plugins and players (Olivier Debon plugin, Macromedia, Adobe, amCharts), all unrelated to a bioinformatics tool for merging paired sequencing reads. The name 'flash' is generic; CVEs describe media player exploits, not sequence processing software.",
-      "ai_vetted_at": "2026-12-14T06:42:55+00:00",
+      "reasoning": "The conda package merges paired sequencing reads (bioinformatics tool). Candidates are media/graphics tools (Flash plugin, Macromedia/Adobe Flash, amCharts Flash)\u2014completely unrelated to genomic sequence processing.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1610,8 +1570,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:weave:weave"
       ],
-      "reasoning": "The candidate refers to Weave Net, a container networking tool, which does not clearly match a Git semantic merge driver. However, the vendor and product name match the PURL, so it may refer to the same project. Human review recommended due to functional mismatch.",
-      "ai_vetted_at": "2026-12-14T06:42:55+00:00",
+      "reasoning": "The candidate is Weave Net (container networking). The conda package is a semantic merge driver; the overlap in name is real but the software domains differ (container networking vs. Git merge). Flagged uncertain because the CVE sample describes networking, not merge tools.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1624,8 +1584,8 @@
         "cpe:2.3:a:drupal:commons",
         "cpe:2.3:a:xwiki:commons"
       ],
-      "reasoning": "The candidate CPEs are for Drupal Commons (Drupal modules/extensions) and XWiki Commons (a wiki platform library), neither matching ISCD Toolbox's commons library. The name 'commons' is generic; CVEs describe web/wiki vulnerabilities, not a numerical computing library.",
-      "ai_vetted_at": "2026-12-14T06:42:55+00:00",
+      "reasoning": "The conda package is ISCD Commons library from iscdtoolbox. All candidates are Drupal-related or XWiki commons libraries\u2014different ecosystems and unrelated to the ISCD project's commons library.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1636,8 +1596,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:nette:latte"
       ],
-      "reasoning": "The candidate CPE is for Nette Latte, a PHP template engine, completely unrelated to LANL's density functional tight binding molecular dynamics software. The name match is coincidental; CVEs describe template sandbox bypasses in PHP, not molecular simulation software.",
-      "ai_vetted_at": "2026-12-14T06:42:55+00:00",
+      "reasoning": "The conda package is a molecular dynamics simulation tool (density functional tight binding). The candidate is Nette Latte, a PHP template engine\u2014completely unrelated despite name overlap.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1648,8 +1608,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:clipboard_project:clipboard"
       ],
-      "reasoning": "The candidate CPE is for a Perl Clipboard module with symlink attack CVE, unrelated to the Rust-based clipboard manager described in the conda summary. The CVE sample mentions Perl clipedit, not the C++ clipboard utility.",
-      "ai_vetted_at": "2026-12-14T06:43:03+00:00",
+      "reasoning": "The conda package is a modern clipboard manager (C++, by slackadays). The candidate is a Perl module for clipboard editing from decades ago\u2014different language stacks and unrelated projects.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1660,8 +1620,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:freebsd:fetch"
       ],
-      "reasoning": "The candidate is for FreeBSD's fetch utility (HTTP client), which is unrelated to gruntwork-io's fetch tool for downloading GitHub assets. The CVE sample describes HTTP header integer overflow in the FreeBSD network tool.",
-      "ai_vetted_at": "2026-12-14T06:43:03+00:00",
+      "reasoning": "The conda package downloads assets from GitHub repositories. The candidate is FreeBSD's fetch utility (HTTP file transfer tool). While both involve downloading, they are distinct tools with different purposes.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1674,8 +1634,8 @@
         "cpe:2.3:a:date_project:date",
         "cpe:2.3:a:ruby-lang:date"
       ],
-      "reasoning": "All three candidates are for Drupal modules or Ruby gem, not the C++11/14/17 chrono-based date library from howardhinnant/date. The CVE samples show Drupal XSS/SQL injection and Ruby ReDoS issues, incompatible with a C++ library.",
-      "ai_vetted_at": "2026-12-14T06:43:03+00:00",
+      "reasoning": "The conda package is a C++11/14/17 date/time library. Candidates are Drupal date modules and Ruby's date gem\u2014none are the C++ chrono-based library from howardhinnant/date.",
+      "ai_vetted_at": "2026-12-21T06:32:53+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1686,8 +1646,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:university_of_washington:pop"
       ],
-      "reasoning": "The candidate is for University of Washington's POP mail server (buffer overflow in IMAP/POP), unrelated to charmbracelet's pop terminal email tool. These are distinct software with different purposes.",
-      "ai_vetted_at": "2026-12-14T06:43:03+00:00",
+      "reasoning": "The candidate CPE is for University of Washington's IMAP/POP server implementation, which is unrelated to the conda package 'pop' that sends emails from your terminal. Different software despite name overlap.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1698,8 +1658,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:utilities_project:utilities"
       ],
-      "reasoning": "The candidate 'utilities_project:utilities' is for a npm Prototype Pollution vulnerability, not the SCINE utilities library. No strong connection exists between the npm package and the SCINE module.",
-      "ai_vetted_at": "2026-12-14T06:43:03+00:00",
+      "reasoning": "The candidate 'utilities_project:utilities' is a generic npm package vulnerable to prototype pollution; SCINE utilities is a specialized chemistry/quantum chemistry module. The match is too weak and from repo-fallback only.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1710,22 +1670,20 @@
       "candidate_cpes": [
         "cpe:2.3:a:microsoft:graph"
       ],
-      "reasoning": "The candidate is for Microsoft Graph (PHP SDK), unrelated to bjoern-andres/graph, which is a C++ graph algorithms library. The CVE samples describe PHP SDK vulnerabilities, not graph algorithm implementations.",
-      "ai_vetted_at": "2026-12-14T06:43:03+00:00",
+      "reasoning": "The candidate is Microsoft Graph (PHP SDK for Office 365/Azure), which is unrelated to the conda package 'graph' that provides C++ graph algorithms and multicuts. Completely different software despite name match.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
       "conda_name": "cm",
       "current_purl": null,
-      "verdict": "uncertain",
-      "selected_cpes": [
-        "cpe:2.3:a:cm_project:cm"
-      ],
+      "verdict": "none",
+      "selected_cpes": [],
       "candidate_cpes": [
         "cpe:2.3:a:cm_project:cm"
       ],
-      "reasoning": "The candidate describes an Ethereum token contract with integer overflow, while the conda summary is vague about what 'multitask communication package' means. The match is unclear and should be human-reviewed.",
-      "ai_vetted_at": "2026-12-14T06:43:03+00:00",
+      "reasoning": "The candidate CVE describes an Ethereum smart contract token (CM), not a general-purpose communication package. The connection is too speculative without clearer vendor confirmation.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1736,8 +1694,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:wpquads:ads"
       ],
-      "reasoning": "The candidate is for WPQuads WordPress plugin (adsense plugin), unrelated to Beckhoff's industrial ADS protocol for TwinCAT communication. These are entirely different domains.",
-      "ai_vetted_at": "2026-12-14T06:43:03+00:00",
+      "reasoning": "The candidate CPE is for WPQuads Ads (a WordPress plugin), unrelated to Beckhoff's ADS protocol for TwinCAT PLC communication. Name collision with 'ads' but completely different software.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1748,8 +1706,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:wpquads:ads"
       ],
-      "reasoning": "The candidate is for WPQuads WordPress plugin, unrelated to Beckhoff's industrial ADS protocol. The conda summary and GitHub repo confirm this is industrial automation software, not a WordPress plugin.",
-      "ai_vetted_at": "2026-12-14T06:43:03+00:00",
+      "reasoning": "Same mismatch as beckhoff-ads: the candidate is for WPQuads WordPress plugin, not the Beckhoff industrial protocol. Different software domains.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1760,22 +1718,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:ubuntu:vivid"
       ],
-      "reasoning": "The candidate is for Ubuntu Vivid (a Linux distribution release), unrelated to sharkdp/vivid, which is a LS_COLORS generator utility. These are distinct software despite the name match.",
-      "ai_vetted_at": "2026-12-14T06:43:03+00:00",
-      "model": "claude-haiku-4-5"
-    },
-    {
-      "conda_name": "vala",
-      "current_purl": null,
-      "verdict": "confident",
-      "selected_cpes": [
-        "cpe:2.3:a:gnome:vala"
-      ],
-      "candidate_cpes": [
-        "cpe:2.3:a:gnome:vala"
-      ],
-      "reasoning": "GNOME Vala is a well-known programming language from the GNOME project; the CVE sample confirms this is about Vala's Gst.MapInfo function and buffer handling, matching the upstream project.",
-      "ai_vetted_at": "2026-12-14T06:43:03+00:00",
+      "reasoning": "The candidate CPE is for Ubuntu Vivid (15.04 release), not the conda 'vivid' LS_COLORS generator tool. The CVE is about Ubuntu's upstart package, unrelated to the terminal file coloring tool.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1786,8 +1730,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:linuxfoundation:magma"
       ],
-      "reasoning": "The candidate is for Linux Foundation's Magma (mobile management entity), unrelated to ICL-UTK's Matrix Algebra on GPU (MAGMA) library. The CVE samples describe mobile network vulnerabilities, not GPU matrix algebra.",
-      "ai_vetted_at": "2026-12-14T06:43:03+00:00",
+      "reasoning": "The candidate is Linux Foundation's Magma (mobile network orchestration platform), not the NVIDIA GPU linear algebra library MAGMA. Despite name match, these are fundamentally different projects.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1798,8 +1742,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:libcap:libcap"
       ],
-      "reasoning": "The candidate is libcap (POSIX capabilities), but the conda package is libcap-ng (a wrapper/alternative), and the GitHub owner stevegrubb/libcap-ng confirms it's a distinct project. The CVE is for libcap, not libcap-ng.",
-      "ai_vetted_at": "2026-12-14T06:43:03+00:00",
+      "reasoning": "The candidate CPE is for 'libcap' (not 'libcap-ng'). While related, libcap-ng is a separate wrapper library; the CPE references the underlying libcap, creating a language-binding mismatch with divergent versioning.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1810,8 +1754,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:clustering_project:clustering"
       ],
-      "reasoning": "The candidate is for a generic clustering_project package with directory traversal CVE, likely unrelated to the specialized molecular dynamics clustering tool. The vague CVE description does not confirm it matches moldyn's specific clustering implementation.",
-      "ai_vetted_at": "2026-12-14T06:43:03+00:00",
+      "reasoning": "The candidate 'clustering_project:clustering' is a generic project vulnerable to directory traversal, unrelated to molecular dynamics trajectory clustering. Too generic and weak evidence.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1828,8 +1772,8 @@
         "cpe:2.3:a:nhost:cli",
         "cpe:2.3:a:bitwarden:cli"
       ],
-      "reasoning": "The conda package is exercism/cli, the official exercism.io command-line tool. All candidates (areca, cisco, cli_project, snyk, github, nhost, bitwarden CLI tools) are unrelated third-party tools. None match the exercism upstream project.",
-      "ai_vetted_at": "2026-12-14T06:43:03+00:00",
+      "reasoning": "All candidates are unrelated products: Areca (storage), Cisco (network), generic node-cli, Snyk (security), GitHub CLI, Nhost (backend), and Bitwarden (password manager). None match the Exercism Go CLI tool.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1840,8 +1784,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:cubecoders:amp"
       ],
-      "reasoning": "The conda package is a terminal text editor by jmacdonald, but the candidate CPE is for CubeCoders AMP, an application deployment service. These are completely different products despite the shared name.",
-      "ai_vetted_at": "2026-12-14T06:43:07+00:00",
+      "reasoning": "The candidate is CubeCoders AMP (application deployment service), not the conda 'amp' terminal text editor by jmacdonald. Completely different software despite name overlap.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1852,23 +1796,21 @@
       "candidate_cpes": [
         "cpe:2.3:a:springshare:libcal"
       ],
-      "reasoning": "The conda package is NVIDIA cuBLASMp, a GPU-accelerated linear algebra library, while the candidate CPE is for Springshare LibCal, a calendar/event management system. These are unrelated products.",
-      "ai_vetted_at": "2026-12-14T06:43:07+00:00",
+      "reasoning": "The conda summary describes NVIDIA cuBLASMp (distributed linear algebra), but the candidate is Springshare LibCal (library calendar system). The names don't match and the software is unrelated.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
       "conda_name": "cargo-hakari",
       "current_purl": "pkg:github/guppy-rs/guppy",
-      "verdict": "uncertain",
-      "selected_cpes": [
-        "cpe:2.3:a:guppy:guppy"
-      ],
+      "verdict": "none",
+      "selected_cpes": [],
       "candidate_cpes": [
         "cpe:2.3:a:guppy:guppy",
         "cpe:2.3:a:freeguppy:guppy"
       ],
-      "reasoning": "The cargo-hakari package is part of the guppy-rs/guppy repository, but the CVE samples reference GuppY CMS (a PHP web application), which appears to be unrelated. The repo match is strong but the actual software may differ.",
-      "ai_vetted_at": "2026-12-14T06:43:07+00:00",
+      "reasoning": "The candidates reference old PHP-based GuppY CMS (CVEs from 2005-2023), not the modern Rust workspace-hack tool. Different ecosystems and unrelated software despite repository name coincidence.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1882,8 +1824,8 @@
         "cpe:2.3:a:jetbrains:toolbox",
         "cpe:2.3:a:themedy:toolbox"
       ],
-      "reasoning": "The conda package is a C++ helpers library, but all candidates are unrelated products (MP3 ToolBox, PC-Doctor Toolbox, JetBrains Toolbox, Themedy Toolbox plugin). None match the described C++ utility library.",
-      "ai_vetted_at": "2026-12-14T06:43:07+00:00",
+      "reasoning": "The candidates are Mp3 ToolBox (PHP), PC-Doctor (Windows utility), JetBrains IDE suite, and Themedy WordPress plugin\u2014none match the conda 'toolbox' C++ helper library. All are unrelated products.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1894,22 +1836,20 @@
       "candidate_cpes": [
         "cpe:2.3:a:openagentplatform:dive"
       ],
-      "reasoning": "The conda package is a Docker image exploration tool, but the candidate CPE is for Dive, an MCP Host Desktop Application for LLMs. These are completely different products despite sharing the name.",
-      "ai_vetted_at": "2026-12-14T06:43:07+00:00",
+      "reasoning": "The candidate CPE is for Dive, an MCP Host Desktop Application for LLMs, which is completely different from the conda package (a Docker image explorer). The conda summary and CVE descriptions describe entirely different products.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
       "conda_name": "rice",
       "current_purl": "pkg:github/jasonroelofs/rice",
-      "verdict": "uncertain",
-      "selected_cpes": [
-        "cpe:2.3:a:rice_project:rice"
-      ],
+      "verdict": "none",
+      "selected_cpes": [],
       "candidate_cpes": [
         "cpe:2.3:a:rice_project:rice"
       ],
-      "reasoning": "The conda package is Ruby Interface for C++ Extensions, but the candidate CPE references Rice as an Ethereum token smart contract. The names match but the products appear fundamentally different.",
-      "ai_vetted_at": "2026-12-14T06:43:07+00:00",
+      "reasoning": "The candidate CPE is for Rice, an Ethereum token smart contract, which is unrelated to the conda package Rice (Ruby Interface for C++ Extensions). The CVE describes a token contract vulnerability, not a C++ binding library.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1923,8 +1863,8 @@
         "cpe:2.3:a:oracle:database",
         "cpe:2.3:a:jenkins:database"
       ],
-      "reasoning": "The conda package is SCINE database (MongoDB wrapper for reaction networks), but all candidates are unrelated database products (Progress, RapidShare, Oracle, Jenkins). No match for the SCINE project.",
-      "ai_vetted_at": "2026-12-14T06:43:07+00:00",
+      "reasoning": "All candidates are for unrelated database products: Progress Database, RapidShare Database, Oracle Database, and Jenkins Database plugin. None match SCINE's database wrapper for MongoDB encoding reaction networks.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1937,8 +1877,8 @@
         "cpe:2.3:a:hp:diagnostics",
         "cpe:2.3:a:lenovo:diagnostics"
       ],
-      "reasoning": "The conda package is .NET Core runtime diagnostic tools by Microsoft/dotnet, but all candidates are unrelated products (Oracle, HP, Lenovo diagnostics tools). The repo match is weak and candidates do not match the .NET tooling.",
-      "ai_vetted_at": "2026-12-14T06:43:07+00:00",
+      "reasoning": "Candidates are for Oracle, HP, and Lenovo diagnostic tools\u2014all unrelated to .NET Core runtime diagnostic tools. The conda summary describes a .NET-specific tool, not enterprise or hardware diagnostics products.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1950,8 +1890,8 @@
         "cpe:2.3:a:deltek:vision",
         "cpe:2.3:a:intel:vision"
       ],
-      "reasoning": "The conda package is PyTorch's computer vision library, but candidates are for unrelated products (Deltek Vision, Intel Vision). These are enterprise/commercial tools, not deep learning libraries.",
-      "ai_vetted_at": "2026-12-14T06:43:07+00:00",
+      "reasoning": "Candidates are for Deltek Vision (project management) and Intel Vision (access control software), both unrelated to PyTorch's computer vision library for image and video datasets.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1962,20 +1902,22 @@
       "candidate_cpes": [
         "cpe:2.3:a:lomart:up"
       ],
-      "reasoning": "The conda package is a command-line pipe preview tool, but the candidate CPE is for lomart UP, a Joomla plugin. These are completely different types of software.",
-      "ai_vetted_at": "2026-12-14T06:43:07+00:00",
+      "reasoning": "The candidate CPE is for a Joomla plugin, which is unrelated to the conda package (a command-line tool for writing pipes with live preview). The CVEs describe a Joomla extension, not a CLI pipe tool.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
       "conda_name": "eva",
       "current_purl": "pkg:github/nerdypepper/eva",
-      "verdict": "none",
-      "selected_cpes": [],
+      "verdict": "uncertain",
+      "selected_cpes": [
+        "cpe:2.3:a:coderd-repos:eva"
+      ],
       "candidate_cpes": [
         "cpe:2.3:a:coderd-repos:eva"
       ],
-      "reasoning": "The conda package is a calculator REPL tool, but the candidate CPE is for coderd-repos Eva with CVE about /system/traceLog, suggesting unrelated functionality. The products do not appear to match.",
-      "ai_vetted_at": "2026-12-14T06:43:07+00:00",
+      "reasoning": "The candidate matches the owner/repo and product name, but the CVE describes a file system vulnerability in an unknown component that may not align with a calculator REPL. Flagged as uncertain pending human review.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -1988,8 +1930,8 @@
         "cpe:2.3:a:uiga:proxy",
         "cpe:2.3:a:proxy_project:proxy"
       ],
-      "reasoning": "The conda package is a lightweight caching proxy for package registries, but all candidates are unrelated proxy products (AnalogX proxy server, Uiga Proxy, proxy_project). No match for the git-pkgs tool.",
-      "ai_vetted_at": "2026-12-14T06:43:07+00:00",
+      "reasoning": "Candidates are for AnalogX proxy server, Uiga Proxy, and Proxy Project\u2014none of which match a caching proxy for package registries. The CVEs describe legacy proxy servers and PHP plugins, not package registry proxies.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -2001,8 +1943,8 @@
         "cpe:2.3:a:bea:tuxedo",
         "cpe:2.3:a:oracle:tuxedo"
       ],
-      "reasoning": "The conda package is a terminal UI for todo.txt, but candidates are BEA/Oracle Tuxedo (a middleware platform). These are entirely different categories of software.",
-      "ai_vetted_at": "2026-12-14T06:43:07+00:00",
+      "reasoning": "Candidates are for BEA and Oracle Tuxedo (enterprise middleware), which are completely different from the conda package (a terminal UI for todo.txt). The conda summary describes a simple todo tool, not an enterprise application server.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -2013,8 +1955,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:thememylogin:2fa"
       ],
-      "reasoning": "The conda package is a command-line 2FA tool, but the candidate CPE is for Theme My Login 2FA, a WordPress plugin. These are unrelated products despite both involving 2FA.",
-      "ai_vetted_at": "2026-12-14T06:43:07+00:00",
+      "reasoning": "The candidate CPE is for a WordPress plugin for two-factor authentication, not the command-line 2FA tool described in the conda summary. These are unrelated implementations in different domains.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -2026,8 +1968,8 @@
         "cpe:2.3:a:mclewin:wishlist",
         "cpe:2.3:a:wishlist_project:wishlist"
       ],
-      "reasoning": "The conda package is an SSH directory tool, but candidates are for Drupal Wishlist modules. These are completely different types of software and serve different purposes.",
-      "ai_vetted_at": "2026-12-14T06:43:07+00:00",
+      "reasoning": "Candidates are Drupal modules, while the conda package is an SSH directory tool. The CVEs describe Drupal vulnerabilities (CSRF, XSS), not SSH infrastructure software.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -2038,8 +1980,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:nette:latte"
       ],
-      "reasoning": "The candidate CPE is for Nette Latte, a PHP template engine, while the conda package is mathematical software for counting lattice points. These are completely unrelated despite the name match.",
-      "ai_vetted_at": "2026-12-14T06:43:04+00:00",
+      "reasoning": "The candidate CPE is for Latte, a PHP template engine, which is unrelated to LattE Integrale (a tool for counting lattice points and polytope integration). The CVEs describe template sandbox bypasses, not mathematical computation software.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -2050,8 +1992,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:filamentphp:filament"
       ],
-      "reasoning": "The candidate CPE is for FilamentPHP, a Laravel framework component, while the conda package is Google's Filament rendering engine. Different software with the same name.",
-      "ai_vetted_at": "2026-12-14T06:43:04+00:00",
+      "reasoning": "The candidate CPE is for Filament, a Laravel admin panel framework, which is unrelated to Google's Filament (a rendering engine). The CVEs describe Laravel application vulnerabilities, not graphics rendering issues.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -2062,22 +2004,20 @@
       "candidate_cpes": [
         "cpe:2.3:a:clevelandwebdeveloper:spacer"
       ],
-      "reasoning": "The candidate CPE is for a WordPress plugin, while the conda package is a CLI tool. The CVE describes a WordPress plugin vulnerability, not the CLI tool.",
-      "ai_vetted_at": "2026-12-14T06:43:04+00:00",
+      "reasoning": "The candidate CPE is for a WordPress plugin, which is unrelated to the conda package (a CLI tool for inserting spacers in command output). The CVE describes WordPress plugin vulnerabilities, not CLI tools.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
       "conda_name": "jacoco",
       "current_purl": "pkg:github/jacoco/jacoco",
-      "verdict": "uncertain",
-      "selected_cpes": [
-        "cpe:2.3:a:jenkins:jacoco"
-      ],
+      "verdict": "none",
+      "selected_cpes": [],
       "candidate_cpes": [
         "cpe:2.3:a:jenkins:jacoco"
       ],
-      "reasoning": "The candidate is for the Jenkins JaCoCo Plugin, not the core JaCoCo library itself. While related, the Jenkins plugin is a wrapper around the library and may have different version schemes, but the match is suggestive.",
-      "ai_vetted_at": "2026-12-14T06:43:04+00:00",
+      "reasoning": "The candidate CPE is for a Jenkins plugin for JaCoCo, not JaCoCo itself. The conda package is the core JaCoCo library, and the CVE describes a Jenkins plugin XSS vulnerability, not the core library.",
+      "ai_vetted_at": "2026-12-21T06:33:03+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -2088,8 +2028,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:alex_project:alex"
       ],
-      "reasoning": "The candidate CPE is for ALEX, an Ethereum token smart contract, while the conda package is a lexical analyzer generator for Haskell. These are unrelated despite the name.",
-      "ai_vetted_at": "2026-12-14T06:43:04+00:00",
+      "reasoning": "The candidate CPE is for ALEX, an Ethereum smart contract token, while the conda package is a lexical analyser generator for Haskell. These are completely unrelated software with the same name.",
+      "ai_vetted_at": "2026-12-21T06:33:06+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -2101,8 +2041,8 @@
         "cpe:2.3:a:inmedias:statistics",
         "cpe:2.3:a:kennziffer:statistics"
       ],
-      "reasoning": "Both candidates are for TYPO3 extensions, not the GNU Octave statistics package. The conda package is an Octave add-on for statistical functions, completely different from TYPO3 extensions.",
-      "ai_vetted_at": "2026-12-14T06:43:04+00:00",
+      "reasoning": "Both candidates are for TYPO3 extensions (ke_stats), not for a GNU Octave statistics package. The CVEs describe XSS and SQL injection in a web plugin, unrelated to the conda package.",
+      "ai_vetted_at": "2026-12-21T06:33:06+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -2112,15 +2052,15 @@
       "selected_cpes": [],
       "candidate_cpes": [
         "cpe:2.3:a:novell:client",
-        "cpe:2.3:a:akamai_technologies:client",
         "cpe:2.3:a:red_swoosh:client",
+        "cpe:2.3:a:akamai_technologies:client",
         "cpe:2.3:a:pulsesecure:client",
         "cpe:2.3:a:microfocus:client",
         "cpe:2.3:a:1e:client",
         "cpe:2.3:a:mimsoftware:client"
       ],
-      "reasoning": "All candidates are for generic 'client' products from various unrelated vendors (Novell, Akamai, Pulse Secure, etc.), not for NVIDIA Triton Inference Server client libraries. These are false matches.",
-      "ai_vetted_at": "2026-12-14T06:43:04+00:00",
+      "reasoning": "All candidates are for generic 'client' products (Novell, Red Swoosh/Akamai, Pulse Secure, Micro Focus, 1E, MIM) unrelated to Triton Inference Server. No CPE matches the Triton client software.",
+      "ai_vetted_at": "2026-12-21T06:33:06+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -2131,8 +2071,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:intel:unison"
       ],
-      "reasoning": "The candidate CPE is for Intel Unison software, while the conda package is Unison file synchronizer created by Pierce et al. These are different products despite the name overlap.",
-      "ai_vetted_at": "2026-12-14T06:43:04+00:00",
+      "reasoning": "The candidate is for Intel Unison, a collaboration/communications tool with CVEs about credentials and access control. The conda package is Unison, a file synchronizer with a different purpose and origin.",
+      "ai_vetted_at": "2026-12-21T06:33:06+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -2143,8 +2083,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:happycloud:happy"
       ],
-      "reasoning": "The candidate CPE is for a Happy Cloud Android application, while the conda package is a parser generator for Haskell. Unrelated despite the name match.",
-      "ai_vetted_at": "2026-12-14T06:43:04+00:00",
+      "reasoning": "The candidate is for HappyCloud's Android app with SSL certificate verification issues. The conda package is Happy, a Haskell parser generator. These are unrelated software with the same name.",
+      "ai_vetted_at": "2026-12-21T06:33:06+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -2155,8 +2095,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:digitalbazaar:forge"
       ],
-      "reasoning": "The candidate CPE is for node-forge (a JavaScript cryptography library), while the conda package is a Go library for git forge operations. Different languages and purposes despite the name match.",
-      "ai_vetted_at": "2026-12-14T06:43:04+00:00",
+      "reasoning": "The candidate is for node-forge, a JavaScript TLS implementation. The conda package is a Go library for git forges. These are distinct software despite matching on 'forge' name.",
+      "ai_vetted_at": "2026-12-21T06:33:06+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -2167,22 +2107,20 @@
       "candidate_cpes": [
         "cpe:2.3:a:helpcenterlive:hcl"
       ],
-      "reasoning": "The candidate CPE is for Help Center Live software, while the conda package is a HashiCorp HCL (HashiCorp Configuration Language) decoder. These are unrelated.",
-      "ai_vetted_at": "2026-12-14T06:43:04+00:00",
+      "reasoning": "The candidate is for Help Center Live (HCL), a web-based help desk system. The conda package is a tool for transforming HCL (HashiCorp Configuration Language) to JSON, unrelated software.",
+      "ai_vetted_at": "2026-12-21T06:33:06+00:00",
       "model": "claude-haiku-4-5"
     },
     {
       "conda_name": "cccc",
       "current_purl": "pkg:github/sarnold/cccc",
-      "verdict": "uncertain",
-      "selected_cpes": [
-        "cpe:2.3:a:jenkins:cccc"
-      ],
+      "verdict": "none",
+      "selected_cpes": [],
       "candidate_cpes": [
         "cpe:2.3:a:jenkins:cccc"
       ],
-      "reasoning": "The candidate is for the Jenkins CCCC Plugin, which wraps the CCCC code counter tool. While the plugin itself differs from the standalone tool, the underlying software is the same.",
-      "ai_vetted_at": "2026-12-14T06:43:04+00:00",
+      "reasoning": "The candidate is for a Jenkins plugin that uses the CCCC tool, not the CCCC tool itself. The CVE describes an XXE vulnerability in the Jenkins plugin wrapper, not the C/C++ code counter.",
+      "ai_vetted_at": "2026-12-21T06:33:06+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -2193,8 +2131,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:nlnetlabs:krill"
       ],
-      "reasoning": "The candidate CPE is for NLnet Labs Krill (a RPKI certificate authority tool), while the conda package is a DAG orchestrator for robotics. These are completely different tools despite the name match.",
-      "ai_vetted_at": "2026-12-14T06:43:04+00:00",
+      "reasoning": "The candidate is for NLnet Labs Krill, a Certificate Authority software for resource certification. The conda package is a DAG orchestrator for robotics. These are entirely different applications.",
+      "ai_vetted_at": "2026-12-21T06:33:06+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -2205,8 +2143,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:alex_project:alex"
       ],
-      "reasoning": "The candidate CPE is for ALEX, an Ethereum token smart contract, while the conda package is a vale style guide for checking grammar. These are unrelated despite the name.",
-      "ai_vetted_at": "2026-12-14T06:43:04+00:00",
+      "reasoning": "The candidate is for ALEX, an Ethereum smart contract token. The conda package is a vale grammar/style checker rule set named 'alex'. These are unrelated software.",
+      "ai_vetted_at": "2026-12-21T06:33:06+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -2218,8 +2156,8 @@
         "cpe:2.3:a:eeye:blink",
         "cpe:2.3:a:google:blink"
       ],
-      "reasoning": "The candidates are for Blink Professional (a Windows tool) and Google Blink (the browser engine), neither of which is an x86-64-linux emulator as described in the conda summary.",
-      "ai_vetted_at": "2026-12-14T06:43:04+00:00",
+      "reasoning": "Candidates are for Blink Professional (Windows security tool) and Google Blink (WebKit rendering engine). The conda package is a x86-64 Linux emulator, unrelated to either.",
+      "ai_vetted_at": "2026-12-21T06:33:06+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -2231,8 +2169,8 @@
         "cpe:2.3:a:blitzjs:blitz",
         "cpe:2.3:a:returnfi:blitz"
       ],
-      "reasoning": "blitzpp is a C++ N-dimensional array library. Candidate A (blitzjs:blitz) is a JavaScript serialization library with a CVE about superjson, and candidate B (returnfi:blitz) is a web panel with an open redirect vulnerability. Neither matches the C++ array library.",
-      "ai_vetted_at": "2026-12-14T06:43:08+00:00",
+      "reasoning": "Candidates are for Blitz.js (JavaScript framework) and Blitz Panel (web panel). The conda package is Blitz++, an N-dimensional C++ array library. None match the conda package.",
+      "ai_vetted_at": "2026-12-21T06:33:06+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -2244,22 +2182,20 @@
         "cpe:2.3:a:openstack:grizzly",
         "cpe:2.3:a:eclipse:grizzly"
       ],
-      "reasoning": "grizzly is a Grafana dashboard management utility. Candidate A is OpenStack Grizzly (a cloud platform) and candidate B is Eclipse Grizzly (an HTTP networking library); neither matches a Grafana dashboard tool.",
-      "ai_vetted_at": "2026-12-14T06:43:08+00:00",
+      "reasoning": "Candidates are for OpenStack Grizzly (cloud platform release) and Eclipse Grizzly (HTTP server library). The conda package is a Grafana dashboard management tool, unrelated to both.",
+      "ai_vetted_at": "2026-12-21T06:33:06+00:00",
       "model": "claude-haiku-4-5"
     },
     {
       "conda_name": "jam",
       "current_purl": null,
-      "verdict": "uncertain",
-      "selected_cpes": [
-        "cpe:2.3:a:wix:jam"
-      ],
+      "verdict": "none",
+      "selected_cpes": [],
       "candidate_cpes": [
         "cpe:2.3:a:wix:jam"
       ],
-      "reasoning": "jam is described as a software build tool. The candidate wix:jam has a single CVE mentioning 'wix-incubator jam'. The match is uncertain because the CVE description is sparse and wix is primarily known for web platform tools, not build systems.",
-      "ai_vetted_at": "2026-12-14T06:43:08+00:00",
+      "reasoning": "The candidate is for wix-incubator jam, apparently a build/dependency tool from Wix. The conda package is Jam, a software build tool, but without github/PURL data the match cannot be confirmed with confidence.",
+      "ai_vetted_at": "2026-12-21T06:33:06+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -2270,8 +2206,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:emilyploszaj:emi"
       ],
-      "reasoning": "emi is a tool to estimate mutual information in biophysics. The candidate emilyploszaj:emi (a web/app package with an array index vulnerability) does not match this scientific computation tool.",
-      "ai_vetted_at": "2026-12-14T06:43:08+00:00",
+      "reasoning": "The candidate is for EMI v1.1.10 by emilyploszaj with a validation vulnerability. The conda package is a mutual information estimation tool from biophys-turin. The vendors and project contexts differ significantly.",
+      "ai_vetted_at": "2026-12-21T06:33:06+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -2282,8 +2218,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:simplejson_project:simplejson"
       ],
-      "reasoning": "libsimplejson is a C++ JSON library. The candidate simplejson_project:simplejson is the Python simplejson module (CVE-2014-4616 is about Python's _json module). This is a language-binding mismatch; the Python module and C++ library have separate version spaces.",
-      "ai_vetted_at": "2026-12-14T06:43:08+00:00",
+      "reasoning": "The conda package is a C++ library forked from Mike Anchor, but the candidate CPE is for the Python simplejson package. The sample CVE is for the Python _json module, indicating a different upstream project. Rule 5 applies: language-binding mismatch between C++ library and Python package.",
+      "ai_vetted_at": "2026-12-21T06:33:06+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -2297,8 +2233,8 @@
         "cpe:2.3:a:cesanta:mongoose",
         "cpe:2.3:a:mongoosejs:mongoose"
       ],
-      "reasoning": "mongoose is a graph partitioning C++ library (SuiteSparse component). All four candidates are unrelated: sergey_lyubka/valenok/cesanta variants are web servers/MQTT libraries, and mongoosejs is a Node.js ODM. None match a graph partitioning algorithm library.",
-      "ai_vetted_at": "2026-12-14T06:43:08+00:00",
+      "reasoning": "The conda package is a graph partitioning library distributed as part of SuiteSparse (by LLNL). All candidate CPEs refer to Mongoose web server or Node.js ODM library by different vendors (Cesanta, Mongoosejs, etc.), which are unrelated web/database projects. The conda summary directly contradicts the web server/ODM nature of the candidates.",
+      "ai_vetted_at": "2026-12-21T06:33:06+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -2309,8 +2245,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:fontsplugin:fonts"
       ],
-      "reasoning": "font-cherry-swash is a font family from Google Fonts. The candidate fontsplugin:fonts is a WordPress plugin for Google Fonts typography; it is not the font files themselves but a plugin wrapper.",
-      "ai_vetted_at": "2026-12-14T06:43:08+00:00",
+      "reasoning": "The conda package is a font file from Google Fonts repository. The candidate CPE is for a WordPress plugin (fontsplugin:fonts), which is unrelated software. The weak repo-fallback heuristic matched only on the shared repo name, not the actual product.",
+      "ai_vetted_at": "2026-12-21T06:33:06+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -2323,8 +2259,8 @@
         "cpe:2.3:a:date_project:date",
         "cpe:2.3:a:ruby-lang:date"
       ],
-      "reasoning": "howardhinnant_date is a C++ date/time library. All candidates (karen_stevenson, date_project, ruby-lang) point to Drupal Date module or Ruby's date gem\u2014not the howardhinnant C++ library.",
-      "ai_vetted_at": "2026-12-14T06:43:08+00:00",
+      "reasoning": "The conda package is a C++ date/time library by Howard Hinnant. All candidate CPEs refer to Drupal Date modules or Ruby date gem, which are unrelated date management software for different platforms. The weak repo-fallback heuristics did not identify the correct upstream project.",
+      "ai_vetted_at": "2026-12-21T06:33:06+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -2336,8 +2272,8 @@
         "cpe:2.3:a:cisco:leap",
         "cpe:2.3:a:gowondesigns:leap"
       ],
-      "reasoning": "libleapct is a 3D computed tomography algorithm library. Candidate A (cisco:leap) is a network authentication protocol, and candidate B (gowondesigns:leap) is a CMS; neither relates to medical/scientific CT imaging.",
-      "ai_vetted_at": "2026-12-14T06:43:08+00:00",
+      "reasoning": "The conda package is a 3D computed tomography library by LLNL. All candidate CPEs refer to Cisco LEAP authentication or Leap CMS, which are unrelated security/web products. The weak repo-fallback heuristics matched only on the shared name, not the actual CT algorithm software.",
+      "ai_vetted_at": "2026-12-21T06:33:06+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -2350,8 +2286,8 @@
       "candidate_cpes": [
         "cpe:2.3:a:posix_project:posix"
       ],
-      "reasoning": "posix is likely a POSIX standard library or utility package. The candidate posix_project:posix has a CVE, but without conda summary details, it is unclear if this NPM/JS package truly matches a POSIX library package.",
-      "ai_vetted_at": "2026-12-14T06:43:08+00:00",
+      "reasoning": "The candidate CPE is for a JavaScript/Node.js package called posix with known CVEs. Without additional context (conda summary is empty), there is weak evidence this matches, but the package name and CVE description suggest it may be the correct upstream. Human review recommended due to limited information.",
+      "ai_vetted_at": "2026-12-21T06:33:06+00:00",
       "model": "claude-haiku-4-5"
     },
     {
@@ -2365,22 +2301,50 @@
         "cpe:2.3:a:secureideas:base",
         "cpe:2.3:a:gnustep:base"
       ],
-      "reasoning": "ocaml-base is an OCaml standard library replacement from Jane Street. All candidates (SAS, BASE security engine, GNUstep) are unrelated systems/frameworks; none are OCaml libraries.",
-      "ai_vetted_at": "2026-12-14T06:43:08+00:00",
+      "reasoning": "The conda package is an OCaml standard library replacement by Jane Street. All candidate CPEs refer to SAS statistical software, Basic Analysis and Security Engine (BASE), or GNUstep Base\u2014all unrelated projects. The weak repo-fallback heuristics matched only on generic 'base' name.",
+      "ai_vetted_at": "2026-12-21T06:33:06+00:00",
       "model": "claude-haiku-4-5"
     },
     {
-      "conda_name": "immer",
-      "current_purl": "pkg:github/arximboldi/immer",
-      "verdict": "confident",
+      "conda_name": "hercules-hyperion",
+      "current_purl": "pkg:github/sdl-hercules-390/hyperion",
+      "verdict": "none",
+      "selected_cpes": [],
+      "candidate_cpes": [
+        "cpe:2.3:a:oracle:hyperion"
+      ],
+      "reasoning": "The conda package is a mainframe emulator (SDL Hercules 4.x Hyperion). The candidate CPE is for Oracle Hyperion business intelligence/analytics software, which is a completely different product despite the shared name. The weak repo-fallback heuristic should not override the clear mismatch in functionality.",
+      "ai_vetted_at": "2026-12-21T06:33:06+00:00",
+      "model": "claude-haiku-4-5"
+    },
+    {
+      "conda_name": "kuba-zip",
+      "current_purl": "pkg:github/kuba--/zip",
+      "verdict": "none",
+      "selected_cpes": [],
+      "candidate_cpes": [
+        "cpe:2.3:a:info-zip:zip",
+        "cpe:2.3:a:info-zip_project:zip",
+        "cpe:2.3:a:zip_project:zip",
+        "cpe:2.3:a:marmelroy:zip"
+      ],
+      "reasoning": "The conda package is a portable C ZIP library. Candidates (A) and (B) are Info-Zip projects (possibly matching), but (C) is an Ethereum smart contract and (D) is Zip Swift, an iOS library. The ambiguity combined with weak repo-fallback heuristics and version space concerns for C libraries warrant rejection rather than uncertain selection.",
+      "ai_vetted_at": "2026-12-21T06:33:06+00:00",
+      "model": "claude-haiku-4-5"
+    },
+    {
+      "conda_name": "root-openui5",
+      "current_purl": "pkg:github/root-project/root",
+      "verdict": "uncertain",
       "selected_cpes": [
-        "cpe:2.3:a:immer_project:immer"
+        "cpe:2.3:a:cern:root"
       ],
       "candidate_cpes": [
-        "cpe:2.3:a:immer_project:immer"
+        "cpe:2.3:a:root:root",
+        "cpe:2.3:a:cern:root"
       ],
-      "reasoning": "immer is a C++ persistent data structures library. The candidate immer_project:immer has three CVEs explicitly mentioning the immer package, confirming this is the correct upstream software.",
-      "ai_vetted_at": "2026-12-14T06:43:08+00:00",
+      "reasoning": "The conda package is OpenUI5 runtime components used by ROOT project's web GUIs, from root-project/root on GitHub. The CERN:ROOT CPE matches the upstream project with perfect GitHub URL rate (1.00). However, this is a component of ROOT rather than ROOT itself, warranting uncertain rather than confident classification for human review.",
+      "ai_vetted_at": "2026-12-21T06:33:06+00:00",
       "model": "claude-haiku-4-5"
     }
   ]
