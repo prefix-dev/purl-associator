@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "title": "Add the advisory identities nodejs, gitea, expat and libexpat were missing",
+  "author": "wolfv",
+  "author_name": "Wolf Vollprecht",
+  "timestamp": "2026-12-22T10:15:00Z",
+  "source": "Downstream advisory matching (Basilisk) missed advisories for these packages because the advisories name them by identities the mappings did not carry. Each entry only adds identities: no primary PURL changes. nodejs: GitHub reviewed advisory GHSA-x786-6gw9-p85p (CVE-2026-143945, published 2026-12-17) describes Node.js itself as npm package node, pkg:npm/node SEMVER introduced 26.0.0 fixed 26.15.1. The npm package node (https://www.npmjs.com/package/node, repository aredridel/node-bin-gen) ships the Node.js binaries and is versioned with Node.js releases (26.15.0, 26.15.1), so its versions are Node.js versions; it stays an alternative next to the reviewed-unchanged primary pkg:github/nodejs/node. As of 2026-12-22 it is the only advisory GitHub and OSV list for npm node. gitea: NVD's CPE dictionary lists 395 entries for cpe:2.3:a:gitea:gitea and no other vendor/product for Gitea; NVD CVE API virtualMatchString matches 81 analysed CVEs to it (e.g. CVE-2018-15192, CVE-2019-11228). Gitea's own CNA records (e.g. CVE-2026-120728: vendor Gitea, product Gitea, 1.8.0 to <28.5.0; NVD status Deferred) carry that same vendor/product. expat, libexpat: CVE-2026-154165 (assigner VulnCheck, published 2026-12-16, awaiting NVD analysis) names vendor libexpat, product libexpat, versions <=2.11.0. NVD's analysed CPE stays cpe:2.3:a:libexpat_project:libexpat (52 dictionary entries; MITRE-assigned records spell the vendor 'libexpat project'), so both prefixes are kept.",
+  "packages": {
+    "expat": {
+      "cpes": [
+        "cpe:2.3:a:libexpat_project:libexpat",
+        "cpe:2.3:a:libexpat:libexpat"
+      ]
+    },
+    "gitea": {
+      "cpes": [
+        "cpe:2.3:a:gitea:gitea"
+      ]
+    },
+    "libexpat": {
+      "cpes": [
+        "cpe:2.3:a:libexpat_project:libexpat",
+        "cpe:2.3:a:libexpat:libexpat"
+      ]
+    },
+    "nodejs": {
+      "alternative_purls": [
+        "pkg:npm/node"
+      ]
+    }
+  }
+}
